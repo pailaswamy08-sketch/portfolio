@@ -172,15 +172,21 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
                   <div className="mt-2 grid gap-1.5 text-xs text-slate-700 sm:text-sm">
                     <p>
                       <strong className="text-slate-900">
-                        Programming Languages:
+                        Programming Language:
                       </strong>{' '}
-                      Python, Java (Academic Projects)
+                      Python
                     </p>
                     <p>
                       <strong className="text-slate-900">
-                        Backend Development:
+                        Python Web &amp; Backend:
                       </strong>{' '}
-                      Spring Boot, Microservices Architecture, REST APIs
+                      FastAPI, Flask, Django (Learning), REST APIs, Microservices Architecture
+                    </p>
+                    <p>
+                      <strong className="text-slate-900">
+                        Python AI &amp; Data Ecosystem:
+                      </strong>{' '}
+                      NumPy, Pandas, Scikit-learn, Jupyter Notebook
                     </p>
                     <p>
                       <strong className="text-slate-900">
@@ -196,7 +202,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
                       <strong className="text-slate-900">
                         Development Tools:
                       </strong>{' '}
-                      Git, GitHub, Swagger, Overleaf
+                      Git, GitHub, Jupyter Notebook, Swagger, Overleaf
                     </p>
                     <p>
                       <strong className="text-slate-900">

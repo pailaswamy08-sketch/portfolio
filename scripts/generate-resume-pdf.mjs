@@ -88,11 +88,12 @@ y -= 6;
 
 // Technical Skills
 sectionHeader('TECHNICAL SKILLS');
-bullet('Programming Languages: Python, Java (Academic Projects)');
-bullet('Backend Development: Spring Boot, Microservices Architecture, REST APIs');
+bullet('Programming Language: Python');
+bullet('Python Web & Backend: FastAPI, Flask, Django (Learning), REST APIs, Microservices Architecture');
+bullet('Python AI & Data Libraries: NumPy, Pandas, Scikit-learn, Jupyter Notebook');
 bullet('Computer Science Fundamentals: Data Structures and Algorithms, Object-Oriented Programming');
 bullet('Database: SQL, DBMS');
-bullet('Development Tools: Git, GitHub, Swagger, Overleaf');
+bullet('Development Tools: Git, GitHub, Jupyter Notebook, Swagger, Overleaf');
 bullet('Areas of Interest: Artificial Intelligence, Machine Learning, Generative AI');
 
 // Academic Projects

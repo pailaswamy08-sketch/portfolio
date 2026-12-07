@@ -121,7 +121,7 @@ export const PORTFOLIO_DATA = {
       {
         title: 'Technical Interests',
         description:
-          'Python programming, backend development, Artificial Intelligence, Machine Learning, and Generative AI.',
+          'Python programming, FastAPI & Flask backend APIs, Data & ML libraries (NumPy, Pandas), Artificial Intelligence, and Generative AI.',
         iconName: 'layers' as const,
       },
       {
@@ -133,7 +133,7 @@ export const PORTFOLIO_DATA = {
       {
         title: 'Learning Journey',
         description:
-          'Strengthening Data Structures, OOP, and database design with Python while exploring Generative AI workflows.',
+          'Strengthening Data Structures, OOP, and SQL with Python while learning FastAPI, Flask, Django, Scikit-learn, and Generative AI workflows.',
         iconName: 'compass' as const,
       },
     ],
@@ -147,35 +147,36 @@ export const PORTFOLIO_DATA = {
       {
         id: 'languages',
         title: 'Programming Languages',
-        subtitle: 'Core & ongoing language practice',
+        subtitle: 'Primary language & problem solving',
         iconName: 'code',
         accent: 'violet',
         items: [
           { name: 'Python', status: 'Core Focus' },
-          { name: 'Java', status: 'Academic Projects' },
         ],
       },
       {
         id: 'backend',
-        title: 'Backend Development',
-        subtitle: 'Server-side & distributed systems',
+        title: 'Python Web & Backend',
+        subtitle: 'Frameworks & API architecture',
         iconName: 'server',
         accent: 'blue',
         items: [
-          { name: 'Spring Boot', status: 'Academic Projects' },
-          { name: 'Microservices Architecture', status: 'Academic Projects' },
+          { name: 'FastAPI', status: 'Learning' },
+          { name: 'Flask', status: 'Learning' },
+          { name: 'Django', status: 'Exploring' },
           { name: 'REST APIs', status: 'Academic Projects' },
         ],
       },
       {
         id: 'fundamentals',
         title: 'Computer Science Fundamentals',
-        subtitle: 'Problem-solving & design core',
+        subtitle: 'Problem-solving & system concepts',
         iconName: 'cpu',
         accent: 'cyan',
         items: [
           { name: 'Data Structures and Algorithms', status: 'Core Study' },
           { name: 'Object-Oriented Programming', status: 'Core Focus' },
+          { name: 'Microservices Architecture', status: 'Academic Projects' },
         ],
       },
       {
@@ -192,23 +193,27 @@ export const PORTFOLIO_DATA = {
       {
         id: 'tools',
         title: 'Development Tools',
-        subtitle: 'Version control, APIs & documentation',
+        subtitle: 'Notebooks, version control & docs',
         iconName: 'wrench',
         accent: 'violet',
         items: [
           { name: 'Git', status: 'Daily Workflow' },
           { name: 'GitHub', status: 'Daily Workflow' },
+          { name: 'Jupyter Notebook', status: 'Python & AI' },
           { name: 'Swagger', status: 'API Docs' },
           { name: 'Overleaf', status: 'LaTeX Docs' },
         ],
       },
       {
         id: 'interests',
-        title: 'Areas of Interest',
-        subtitle: 'Emerging AI technologies',
+        title: 'Python AI, ML & GenAI',
+        subtitle: 'Libraries & emerging AI areas',
         iconName: 'sparkles',
         accent: 'blue',
         items: [
+          { name: 'NumPy', status: 'Learning' },
+          { name: 'Pandas', status: 'Learning' },
+          { name: 'Scikit-learn', status: 'Exploring' },
           { name: 'Artificial Intelligence', status: 'Exploring' },
           { name: 'Machine Learning', status: 'Exploring' },
           { name: 'Generative AI', status: 'Learning & Exploring' },
