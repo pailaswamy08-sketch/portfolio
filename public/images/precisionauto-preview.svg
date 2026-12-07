@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1120" />
+      <stop offset="100%" stop-color="#05070E" />
+    </linearGradient>
+    <linearGradient id="accent" x1="80" y1="60" x2="720" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8B5CF6" />
+      <stop offset="100%" stop-color="#3B82F6" />
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="480" rx="20" fill="url(#bg)" />
+  <g stroke="#94A3B8" stroke-opacity="0.06">
+    <path d="M0 96 H800 M0 192 H800 M0 288 H800 M0 384 H800" />
+    <path d="M160 0 V480 M320 0 V480 M480 0 V480 M640 0 V480" />
+  </g>
+
+  <!-- Browser frame -->
+  <rect x="36" y="28" width="728" height="424" rx="16" fill="#0F172A" fill-opacity="0.88" stroke="#94A3B8" stroke-opacity="0.18" />
+  <rect x="36" y="28" width="728" height="40" rx="16" fill="#111827" />
+  <circle cx="62" cy="48" r="5" fill="#EF4444" fill-opacity="0.7" />
+  <circle cx="80" cy="48" r="5" fill="#F59E0B" fill-opacity="0.7" />
+  <circle cx="98" cy="48" r="5" fill="#10B981" fill-opacity="0.7" />
+  <rect x="210" y="38" width="380" height="20" rx="6" fill="#060810" stroke="#94A3B8" stroke-opacity="0.14" />
+  <text x="400" y="52" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">precisionauto-care.vercel.app — Admin &amp; Microservices</text>
+
+  <!-- Sidebar -->
+  <rect x="56" y="88" width="150" height="340" rx="12" fill="#090D18" stroke="#94A3B8" stroke-opacity="0.12" />
+  <text x="74" y="116" fill="#C4B5FD" font-family="Inter, sans-serif" font-size="13" font-weight="700">PrecisionAuto</text>
+  <rect x="70" y="138" width="122" height="28" rx="8" fill="#8B5CF6" fill-opacity="0.2" stroke="#8B5CF6" stroke-opacity="0.4" />
+  <text x="84" y="156" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="11" font-weight="600">Admin Portal</text>
+  <rect x="70" y="178" width="122" height="26" rx="8" fill="#1E293B" fill-opacity="0.45" />
+  <text x="84" y="195" fill="#94A3B8" font-family="Inter, sans-serif" font-size="11">Service Bays</text>
+  <rect x="70" y="214" width="122" height="26" rx="8" fill="#1E293B" fill-opacity="0.45" />
+  <text x="84" y="231" fill="#94A3B8" font-family="Inter, sans-serif" font-size="11">Slot Booking</text>
+  <rect x="70" y="250" width="122" height="26" rx="8" fill="#1E293B" fill-opacity="0.45" />
+  <text x="84" y="267" fill="#94A3B8" font-family="Inter, sans-serif" font-size="11">Tech Workbench</text>
+  <rect x="70" y="286" width="122" height="26" rx="8" fill="#1E293B" fill-opacity="0.45" />
+  <text x="84" y="303" fill="#94A3B8" font-family="Inter, sans-serif" font-size="11">Invoices</text>
+
+  <!-- Main area: Architecture & Bay Cards -->
+  <rect x="226" y="88" width="166" height="92" rx="12" fill="#090D18" stroke="#3B82F6" stroke-opacity="0.28" />
+  <text x="242" y="114" fill="#94A3B8" font-family="Inter, sans-serif" font-size="11">API Gateway</text>
+  <text x="242" y="140" fill="#60A5FA" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">JWT Auth</text>
+  <text x="242" y="162" fill="#64748B" font-family="Inter, sans-serif" font-size="10">Route &amp; Security Layer</text>
+
+  <rect x="408" y="88" width="166" height="92" rx="12" fill="#090D18" stroke="#8B5CF6" stroke-opacity="0.28" />
+  <text x="424" y="114" fill="#94A3B8" font-family="Inter, sans-serif" font-size="11">Service Discovery</text>
+  <text x="424" y="140" fill="#A78BFA" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">Eureka Server</text>
+  <text x="424" y="162" fill="#64748B" font-family="Inter, sans-serif" font-size="10">Microservice Registry</text>
+
+  <rect x="590" y="88" width="154" height="92" rx="12" fill="#090D18" stroke="#38BDF8" stroke-opacity="0.28" />
+  <text x="606" y="114" fill="#94A3B8" font-family="Inter, sans-serif" font-size="11">Bay Allocation</text>
+  <text x="606" y="140" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">Collision-Free</text>
+  <text x="606" y="162" fill="#64748B" font-family="Inter, sans-serif" font-size="10">Automated Slots</text>
+
+  <!-- Microservices flow panel -->
+  <rect x="226" y="198" width="518" height="230" rx="14" fill="#090D18" stroke="#94A3B8" stroke-opacity="0.14" />
+  <text x="246" y="226" fill="#E2E8F0" font-family="Inter, sans-serif" font-size="13" font-weight="600">Spring Boot Microservices Operations</text>
+
+  <!-- Service nodes -->
+  <rect x="246" y="248" width="142" height="68" rx="10" fill="#111827" stroke="#8B5CF6" stroke-opacity="0.35" />
+  <text x="317" y="277" text-anchor="middle" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="12" font-weight="600">Booking Service</text>
+  <text x="317" y="298" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10">REST API + SQL</text>
+
+  <rect x="414" y="248" width="142" height="68" rx="10" fill="#111827" stroke="#3B82F6" stroke-opacity="0.35" />
+  <text x="485" y="277" text-anchor="middle" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="12" font-weight="600">Bay &amp; Tech Ops</text>
+  <text x="485" y="298" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10">Workbench State</text>
+
+  <rect x="582" y="248" width="142" height="68" rx="10" fill="#111827" stroke="#38BDF8" stroke-opacity="0.35" />
+  <text x="653" y="277" text-anchor="middle" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="12" font-weight="600">Invoice Engine</text>
+  <text x="653" y="298" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10">Dynamic Billing</text>
+
+  <!-- Bottom status bar -->
+  <rect x="246" y="340" width="478" height="64" rx="10" fill="#0F172A" stroke="url(#accent)" stroke-opacity="0.35" />
+  <text x="266" y="368" fill="#C4B5FD" font-family="Inter, sans-serif" font-size="12" font-weight="600">Role Highlight: Admin Portal Development</text>
+  <text x="266" y="388" fill="#94A3B8" font-family="Inter, sans-serif" font-size="11">Garage Operations • Vehicle History • Slot Management • Dynamic Invoices</text>
+</svg>

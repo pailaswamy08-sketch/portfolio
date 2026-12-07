@@ -1,0 +1,76 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 4420 >>
+stream
+BT /F2 20 Tf 0.07 0.09 0.15 rg 1 0 0 1 48 752 Tm (SWAMY PYLA) Tj ET
+BT /F2 10.5 Tf 0.28 0.22 0.62 rg 1 0 0 1 48 736 Tm (Aspiring Software Developer / Java Developer \(Fresher\)) Tj ET
+BT /F1 9 Tf 0.30 0.35 0.42 rg 1 0 0 1 48 722 Tm (KL University, Andhra Pradesh, India  |  GitHub: https://github.com/pailaswamy08-sketch) Tj ET
+BT /F1 9 Tf 0.30 0.35 0.42 rg 1 0 0 1 48 710 Tm (Email: [Editable Placeholder]  |  LinkedIn: [Editable Placeholder]) Tj ET
+0.15 0.18 0.25 RG 1.3 w 48 702 m 564 702 l S
+BT /F2 11 Tf 0.28 0.22 0.62 rg 1 0 0 1 48 686 Tm (CAREER OBJECTIVE) Tj ET
+0.45 0.38 0.82 RG 0.9 w 48 681 m 564 681 l S
+BT /F1 9.5 Tf 0.20 0.24 0.30 rg 1 0 0 1 48 668 Tm (Third-year B.Tech Computer Science and Engineering student at KL University seeking an) Tj ET
+BT /F1 9.5 Tf 0.20 0.24 0.30 rg 1 0 0 1 48 655 Tm (entry-level Software Developer or Java Developer role. Passionate about Java programming,) Tj ET
+BT /F1 9.5 Tf 0.20 0.24 0.30 rg 1 0 0 1 48 642 Tm (backend systems, Artificial Intelligence, Machine Learning, and Generative AI, with hands-on) Tj ET
+BT /F1 9.5 Tf 0.20 0.24 0.30 rg 1 0 0 1 48 629 Tm (academic project experience.) Tj ET
+BT /F2 11 Tf 0.28 0.22 0.62 rg 1 0 0 1 48 600 Tm (EDUCATION) Tj ET
+0.45 0.38 0.82 RG 0.9 w 48 595 m 564 595 l S
+BT /F2 10 Tf 0.08 0.10 0.16 rg 1 0 0 1 48 582 Tm (B.Tech - Computer Science and Engineering) Tj ET
+BT /F2 9.5 Tf 0.28 0.22 0.62 rg 1 0 0 1 425 582 Tm (Currently Pursuing - 3rd Year) Tj ET
+BT /F1 9.5 Tf 0.25 0.29 0.36 rg 1 0 0 1 48 569 Tm (KL University, Andhra Pradesh, India) Tj ET
+BT /F2 11 Tf 0.28 0.22 0.62 rg 1 0 0 1 48 547 Tm (TECHNICAL SKILLS) Tj ET
+0.45 0.38 0.82 RG 0.9 w 48 542 m 564 542 l S
+BT /F1 9.3 Tf 0.20 0.24 0.30 rg 1 0 0 1 56 529 Tm (- Programming Languages: Java, Python \(Learning\)) Tj ET
+BT /F1 9.3 Tf 0.20 0.24 0.30 rg 1 0 0 1 56 516.5 Tm (- Backend Development: Spring Boot, Microservices Architecture, REST APIs) Tj ET
+BT /F1 9.3 Tf 0.20 0.24 0.30 rg 1 0 0 1 56 504 Tm (- Computer Science Fundamentals: Data Structures and Algorithms, Object-Oriented) Tj ET
+BT /F1 9.3 Tf 0.20 0.24 0.30 rg 1 0 0 1 56 491.5 Tm (  Programming) Tj ET
+BT /F1 9.3 Tf 0.20 0.24 0.30 rg 1 0 0 1 56 479 Tm (- Database: SQL, DBMS) Tj ET
+BT /F1 9.3 Tf 0.20 0.24 0.30 rg 1 0 0 1 56 466.5 Tm (- Development Tools: Git, GitHub, Swagger, Overleaf) Tj ET
+BT /F1 9.3 Tf 0.20 0.24 0.30 rg 1 0 0 1 56 454 Tm (- Areas of Interest: Artificial Intelligence, Machine Learning, Generative AI) Tj ET
+BT /F2 11 Tf 0.28 0.22 0.62 rg 1 0 0 1 48 425.5 Tm (ACADEMIC PROJECTS) Tj ET
+0.45 0.38 0.82 RG 0.9 w 48 420.5 m 564 420.5 l S
+BT /F2 10 Tf 0.08 0.10 0.16 rg 1 0 0 1 48 407.5 Tm (1. PrecisionAuto Care - Vehicle Service and Garage Management System) Tj ET
+BT /F2 9 Tf 0.22 0.36 0.72 rg 1 0 0 1 56 394.5 Tm (Role: Admin Portal Development  |  Live: https://precisionauto-care.vercel.app/) Tj ET
+BT /F1 9.3 Tf 0.20 0.24 0.30 rg 1 0 0 1 56 381.5 Tm (- Automotive Fleet Maintenance and Service Operations Platform enabling customer service) Tj ET
+BT /F1 9.3 Tf 0.20 0.24 0.30 rg 1 0 0 1 56 369 Tm (  booking, technician repair management, and garage administration.) Tj ET
+BT /F1 9.3 Tf 0.20 0.24 0.30 rg 1 0 0 1 56 356.5 Tm (- Key Features: Vehicle Service Booking, Automated Service Bay Allocation, Collision-Free) Tj ET
+BT /F1 9.3 Tf 0.20 0.24 0.30 rg 1 0 0 1 56 344 Tm (  Slot Reservation, Vehicle Maintenance History, Technician Workbench, Admin Dashboard,) Tj ET
+BT /F1 9.3 Tf 0.20 0.24 0.30 rg 1 0 0 1 56 331.5 Tm (  Dynamic Invoice Generation, JWT-Based Authentication, Microservices Architecture.) Tj ET
+BT /F1 9.3 Tf 0.20 0.24 0.30 rg 1 0 0 1 56 319 Tm (- Technologies: Java, Spring Boot, Microservices, Eureka Server, API Gateway, JWT) Tj ET
+BT /F1 9.3 Tf 0.20 0.24 0.30 rg 1 0 0 1 56 306.5 Tm (  Authentication, REST APIs, SQL Databases.) Tj ET
+BT /F2 10 Tf 0.08 0.10 0.16 rg 1 0 0 1 48 290 Tm (2. Course Enrollment and Scheduling Platform) Tj ET
+BT /F1 9 Tf 0.35 0.40 0.48 rg 1 0 0 1 56 277 Tm (Academic Team Project \(Swamy Pyla, Pavan, Akshith\)) Tj ET
+BT /F1 9.3 Tf 0.20 0.24 0.30 rg 1 0 0 1 56 264 Tm (- Centralized academic platform designed to simplify student course enrollment, manage) Tj ET
+BT /F1 9.3 Tf 0.20 0.24 0.30 rg 1 0 0 1 56 251.5 Tm (  course registration, and organize academic schedules efficiently.) Tj ET
+BT /F1 9.3 Tf 0.20 0.24 0.30 rg 1 0 0 1 56 239 Tm (- Technologies: [Editable Placeholder - add verified project stack when finalized].) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+4868
+%%EOF
