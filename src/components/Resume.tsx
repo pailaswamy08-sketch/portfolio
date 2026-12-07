@@ -29,7 +29,7 @@ export function Resume({ onOpenPreview }: ResumeProps) {
             <div className="space-y-4">
               <div className="inline-flex items-center gap-2 rounded-full border border-blue-400/30 bg-blue-500/10 px-3.5 py-1 font-mono text-xs text-blue-200">
                 <FileText className="h-3.5 w-3.5 text-blue-300" />
-                <span>Fresher Resume · Software &amp; Java Developer</span>
+                <span>Fresher Resume · Software &amp; Python Developer</span>
               </div>
 
               <h3 className="font-display text-2xl font-bold text-white">
@@ -37,7 +37,7 @@ export function Resume({ onOpenPreview }: ResumeProps) {
               </h3>
 
               <p className="max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
-                Structured for entry-level Software Developer and Java Developer
+                Structured for entry-level Software Developer and Python Developer
                 placement interviews — highlighting B.Tech CSE education at KL
                 University, core computer science fundamentals, technical skills,
                 academic projects, and Generative AI interests.

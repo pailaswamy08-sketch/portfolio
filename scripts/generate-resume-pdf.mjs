@@ -64,7 +64,7 @@ function bullet(str, maxChars = 88) {
 // Header
 textLine('SWAMY PYLA', left, y, 'F2', 20, '0.07 0.09 0.15');
 y -= 16;
-textLine('Aspiring Software Developer / Java Developer (Fresher)', left, y, 'F2', 10.5, '0.28 0.22 0.62');
+textLine('Aspiring Software Developer / Python Developer (Fresher)', left, y, 'F2', 10.5, '0.28 0.22 0.62');
 y -= 14;
 textLine('KL University, Andhra Pradesh, India  |  GitHub: https://github.com/pailaswamy08-sketch', left, y, 'F1', 9, '0.30 0.35 0.42');
 y -= 12;
@@ -75,7 +75,7 @@ divider(y, 1.3, '0.15 0.18 0.25');
 // Career Objective
 sectionHeader('CAREER OBJECTIVE');
 paragraph(
-  'Third-year B.Tech Computer Science and Engineering student at KL University seeking an entry-level Software Developer or Java Developer role. Passionate about Java programming, backend systems, Artificial Intelligence, Machine Learning, and Generative AI, with hands-on academic project experience.'
+  'Third-year B.Tech Computer Science and Engineering student at KL University seeking an entry-level Software Developer or Python Developer role. Passionate about Python programming, backend development, Artificial Intelligence, Machine Learning, and Generative AI, with hands-on academic project experience.'
 );
 
 // Education
@@ -88,7 +88,7 @@ y -= 6;
 
 // Technical Skills
 sectionHeader('TECHNICAL SKILLS');
-bullet('Programming Languages: Java, Python (Learning)');
+bullet('Programming Languages: Python, Java (Academic Projects)');
 bullet('Backend Development: Spring Boot, Microservices Architecture, REST APIs');
 bullet('Computer Science Fundamentals: Data Structures and Algorithms, Object-Oriented Programming');
 bullet('Database: SQL, DBMS');

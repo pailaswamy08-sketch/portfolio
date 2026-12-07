@@ -46,16 +46,16 @@ export const PORTFOLIO_DATA = {
     professionalTitle:
       'Computer Science Engineering Student | Aspiring Software Developer',
     heroIntroduction:
-      "I'm a passionate Computer Science Engineering student at KL University with an interest in Java Development, Artificial Intelligence, Machine Learning, and Generative AI. I enjoy exploring new technologies, improving my programming skills, and building practical software applications.",
+      "I'm a passionate Computer Science Engineering student at KL University with an interest in Python Development, Artificial Intelligence, Machine Learning, and Generative AI. I enjoy exploring new technologies, improving my programming skills, and building practical software applications.",
     animatedRoles: [
-      'Java Developer',
+      'Python Developer',
       'Software Development Enthusiast',
       'Generative AI Learner',
       'Computer Science Student',
     ],
     academicStatus: 'Currently Pursuing – 3rd Year',
     professionalStatus: 'Fresher',
-    careerGoal: 'Software Developer / Java Developer',
+    careerGoal: 'Software Developer / Python Developer',
     specializationInterest:
       'Generative AI and Artificial Intelligence & Machine Learning',
     location: 'Andhra Pradesh, India',
@@ -107,7 +107,7 @@ export const PORTFOLIO_DATA = {
   about: {
     heading: 'About Me',
     paragraphs: [
-      "I'm Swamy Pyla, currently pursuing my third year of B.Tech in Computer Science and Engineering at KL University. I am interested in software development and emerging technologies, especially Java programming, Artificial Intelligence, Machine Learning, and Generative AI.",
+      "I'm Swamy Pyla, currently pursuing my third year of B.Tech in Computer Science and Engineering at KL University. I am interested in software development and emerging technologies, especially Python programming, Artificial Intelligence, Machine Learning, and Generative AI.",
       'I enjoy learning programming concepts, exploring modern development tools, and working on academic projects that help me gain practical knowledge.',
       'My goal is to become a skilled Software Developer and build innovative technology solutions.',
     ],
@@ -121,19 +121,19 @@ export const PORTFOLIO_DATA = {
       {
         title: 'Technical Interests',
         description:
-          'Java programming, Spring Boot backend systems, Microservices, Artificial Intelligence, Machine Learning, and Generative AI.',
+          'Python programming, backend development, Artificial Intelligence, Machine Learning, and Generative AI.',
         iconName: 'layers' as const,
       },
       {
         title: 'Career Goals',
         description:
-          'Seeking Fresher Software Developer and Java Developer opportunities to contribute to real-world engineering teams.',
+          'Seeking Fresher Software Developer and Python Developer opportunities to contribute to real-world engineering teams.',
         iconName: 'target' as const,
       },
       {
         title: 'Learning Journey',
         description:
-          'Strengthening Data Structures, OOP, and database design while learning Python and exploring Generative AI workflows.',
+          'Strengthening Data Structures, OOP, and database design with Python while exploring Generative AI workflows.',
         iconName: 'compass' as const,
       },
     ],
@@ -151,8 +151,8 @@ export const PORTFOLIO_DATA = {
         iconName: 'code',
         accent: 'violet',
         items: [
-          { name: 'Java', status: 'Core Focus' },
-          { name: 'Python', status: 'Learning' },
+          { name: 'Python', status: 'Core Focus' },
+          { name: 'Java', status: 'Academic Projects' },
         ],
       },
       {
@@ -328,9 +328,9 @@ export const PORTFOLIO_DATA = {
         timelineLabel: 'Year 1 → Year 3 (Present) → Graduation',
         focusAreas: [
           'Data Structures & Algorithms',
-          'Object-Oriented Programming (Java)',
+          'Object-Oriented Programming (Python)',
           'Database Management Systems (SQL)',
-          'Spring Boot & Microservices',
+          'Backend APIs & Microservices',
           'Artificial Intelligence, Machine Learning & Generative AI',
         ],
       },

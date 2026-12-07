@@ -55,7 +55,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
                   Swamy Pyla — Fresher Resume Preview
                 </h3>
                 <p className="text-xs text-slate-400">
-                  Tailored for Software Developer &amp; Java Developer roles
+                  Tailored for Software Developer &amp; Python Developer roles
                 </p>
               </div>
 
@@ -105,7 +105,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
                     SWAMY PYLA
                   </h4>
                   <p className="mt-1 text-sm font-semibold text-violet-700">
-                    Aspiring Software Developer / Java Developer (Fresher)
+                    Aspiring Software Developer / Python Developer (Fresher)
                   </p>
                   <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600">
                     <span>KL University, Andhra Pradesh, India</span>
@@ -136,10 +136,11 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
                   <p className="mt-2 text-xs leading-relaxed text-slate-700 sm:text-sm">
                     Third-year B.Tech Computer Science and Engineering student at
                     KL University seeking an entry-level Software Developer or
-                    Java Developer role. Strong foundation in Java, Object-Oriented
-                    Programming, Data Structures &amp; Algorithms, SQL/DBMS, and
-                    Spring Boot microservices, with a keen interest in Artificial
-                    Intelligence, Machine Learning, and Generative AI.
+                    Python Developer role. Strong foundation in Python,
+                    Object-Oriented Programming, Data Structures &amp;
+                    Algorithms, SQL/DBMS, and backend APIs, with a keen interest
+                    in Artificial Intelligence, Machine Learning, and Generative
+                    AI.
                   </p>
                 </div>
 
@@ -173,7 +174,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
                       <strong className="text-slate-900">
                         Programming Languages:
                       </strong>{' '}
-                      Java, Python (Learning)
+                      Python, Java (Academic Projects)
                     </p>
                     <p>
                       <strong className="text-slate-900">

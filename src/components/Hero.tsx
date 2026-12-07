@@ -204,7 +204,7 @@ export function Hero({ onPlaceholderClick }: HeroProps) {
                   Career Goal
                 </p>
                 <p className="mt-0.5 text-xs font-semibold text-white sm:text-sm">
-                  Software / Java Dev
+                  Software / Python Dev
                 </p>
               </div>
               <div className="rounded-xl border border-slate-800/80 bg-slate-950/60 p-3">

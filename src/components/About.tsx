@@ -53,7 +53,7 @@ export function About() {
                 B.Tech CSE · 3rd Year
               </span>
               <span className="rounded-lg border border-violet-500/30 bg-violet-500/10 px-3 py-1.5 text-xs font-medium text-violet-200">
-                Java &amp; Generative AI Focus
+                Python &amp; Generative AI Focus
               </span>
             </div>
           </div>

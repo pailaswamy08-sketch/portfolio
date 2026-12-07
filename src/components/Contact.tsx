@@ -150,7 +150,7 @@ export function Contact({ onPlaceholderClick }: ContactProps) {
               Contact Channels
             </h3>
             <p className="mt-1.5 text-sm text-slate-400">
-              Open to fresher Software Developer / Java Developer placement
+              Open to fresher Software Developer / Python Developer placement
               opportunities and academic collaborations.
             </p>
 
