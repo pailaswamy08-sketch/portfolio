@@ -1,9 +1,13 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowRight,
+  BrainCircuit,
+  Code2,
+  Cpu,
   Download,
   Mail,
   Sparkles,
+  Terminal,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { PORTFOLIO_DATA, type PlaceholderLink } from '../data/portfolio';
@@ -13,6 +17,33 @@ import { SmartLink } from './SmartLink';
 interface HeroProps {
   onPlaceholderClick: (link: PlaceholderLink) => void;
 }
+
+const HERO_HIGHLIGHTS = [
+  {
+    label: 'Software Developer',
+    icon: Code2,
+    classes:
+      'border-blue-400/35 bg-blue-500/12 text-blue-200 shadow-sm shadow-blue-500/15',
+  },
+  {
+    label: 'Python Developer',
+    icon: Terminal,
+    classes:
+      'border-violet-400/40 bg-violet-500/15 text-violet-200 shadow-sm shadow-violet-500/20',
+  },
+  {
+    label: 'AI / ML',
+    icon: BrainCircuit,
+    classes:
+      'border-cyan-400/35 bg-cyan-500/12 text-cyan-200 shadow-sm shadow-cyan-500/15',
+  },
+  {
+    label: 'Generative AI',
+    icon: Sparkles,
+    classes:
+      'border-fuchsia-400/35 bg-fuchsia-500/12 text-fuchsia-200 shadow-sm shadow-fuchsia-500/15',
+  },
+] as const;
 
 function useTypingEffect(words: readonly string[]) {
   const prefersReducedMotion = useReducedMotion();
@@ -56,15 +87,15 @@ export function Hero({ onPlaceholderClick }: HeroProps) {
   return (
     <section
       id="home"
-      className="relative mx-auto max-w-6xl px-4 pt-14 pb-20 sm:px-6 sm:pt-20 sm:pb-28 lg:px-8"
+      className="relative mx-auto max-w-6xl px-4 pt-12 pb-20 sm:px-6 sm:pt-18 sm:pb-28 lg:px-8"
     >
-      <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+      <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
         {/* Left Content */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-7"
+          className="relative z-10 lg:col-span-7"
         >
           {/* Status badge */}
           <div className="mb-6 inline-flex flex-wrap items-center gap-2 rounded-full border border-violet-400/25 bg-violet-500/10 px-4 py-1.5 text-xs font-medium text-violet-200 backdrop-blur-md">
@@ -88,7 +119,7 @@ export function Hero({ onPlaceholderClick }: HeroProps) {
           </p>
 
           {/* Animated Typing Role */}
-          <div className="mt-4 flex min-h-[2.25rem] items-center gap-2 font-mono text-sm sm:text-base">
+          <div className="mt-3.5 flex min-h-[2.25rem] items-center gap-2 font-mono text-sm sm:text-base">
             <span className="text-violet-400">&gt;</span>
             <span className="text-gradient-accent font-semibold">
               {typedRole}
@@ -97,6 +128,22 @@ export function Hero({ onPlaceholderClick }: HeroProps) {
               aria-hidden="true"
               className="inline-block h-5 w-0.5 animate-pulse bg-blue-400"
             />
+          </div>
+
+          {/* Highlighted Core Focus Badges */}
+          <div className="mt-5 flex flex-wrap gap-2.5">
+            {HERO_HIGHLIGHTS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <span
+                  key={item.label}
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold tracking-wide backdrop-blur-md transition duration-200 hover:-translate-y-0.5 ${item.classes}`}
+                >
+                  <Icon className="h-3.5 w-3.5" />
+                  <span>{item.label}</span>
+                </span>
+              );
+            })}
           </div>
 
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-300/90 sm:text-lg">
@@ -167,54 +214,56 @@ export function Hero({ onPlaceholderClick }: HeroProps) {
           </div>
         </motion.div>
 
-        {/* Right Profile Card */}
+        {/* Right Portrait — Blended Seamlessly Into Background (No Box Frame) */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.96, y: 20 }}
+          initial={{ opacity: 0, scale: 0.96, y: 18 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mx-auto w-full max-w-md lg:col-span-5"
+          transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+          className="relative mx-auto flex w-full max-w-md items-center justify-center lg:col-span-5 lg:max-w-none"
         >
-          {/* Glow behind card */}
+          {/* Ambient back-glow aura */}
           <div
             aria-hidden="true"
-            className="absolute -inset-4 -z-10 rounded-3xl bg-gradient-to-tr from-violet-600/25 via-blue-600/15 to-cyan-500/20 blur-2xl"
+            className="pointer-events-none absolute inset-4 -z-10 rounded-full bg-gradient-to-tr from-violet-600/35 via-blue-500/25 to-cyan-400/25 blur-[72px]"
           />
 
-          <div className="glass-card relative overflow-hidden rounded-3xl p-4 sm:p-5">
-            <div className="relative overflow-hidden rounded-2xl border border-slate-800/80 bg-[#080b14]">
+          {/* Frameless, edge-feathered portrait */}
+          <div className="relative w-full max-w-[440px]">
+            <div
+              className="relative overflow-hidden"
+              style={{
+                maskImage:
+                  'radial-gradient(ellipse 76% 80% at 50% 44%, rgba(0,0,0,1) 46%, rgba(0,0,0,0.65) 68%, rgba(0,0,0,0) 98%)',
+                WebkitMaskImage:
+                  'radial-gradient(ellipse 76% 80% at 50% 44%, rgba(0,0,0,1) 46%, rgba(0,0,0,0.65) 68%, rgba(0,0,0,0) 98%)',
+              }}
+            >
               <img
                 src={PORTFOLIO_DATA.personal.profileImage.src}
                 alt={PORTFOLIO_DATA.personal.profileImage.alt}
-                className="aspect-[5/5.4] w-full object-cover"
+                className="aspect-[4/4.4] w-full scale-[1.03] object-cover object-top brightness-105 contrast-105"
               />
-
-              {/* Subtle top-left editable badge */}
-              {PORTFOLIO_DATA.personal.profileImage.isPlaceholder ? (
-                <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-slate-700/80 bg-slate-950/85 px-3 py-1 font-mono text-[11px] text-slate-300 backdrop-blur-md">
-                  <Sparkles className="h-3 w-3 text-violet-400" />
-                  <span>Editable Profile Image</span>
-                </div>
-              ) : null}
+              {/* Subtle atmospheric dark-navy tint on bottom & side edges */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060810] via-transparent to-[#060810]/30"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#060810]/60 via-transparent to-[#060810]/60"
+              />
             </div>
 
-            {/* Bottom info strip */}
-            <div className="mt-4 grid grid-cols-2 gap-3">
-              <div className="rounded-xl border border-slate-800/80 bg-slate-950/60 p-3">
-                <p className="font-mono text-[11px] text-slate-400">
-                  Career Goal
-                </p>
-                <p className="mt-0.5 text-xs font-semibold text-white sm:text-sm">
-                  Software / Python Dev
-                </p>
-              </div>
-              <div className="rounded-xl border border-slate-800/80 bg-slate-950/60 p-3">
-                <p className="font-mono text-[11px] text-slate-400">
-                  Specialization
-                </p>
-                <p className="mt-0.5 text-xs font-semibold text-violet-300 sm:text-sm">
-                  AI / ML &amp; GenAI
-                </p>
-              </div>
+            {/* Subtle floating highlight badges (not a box frame) */}
+            <div className="pointer-events-none absolute inset-x-0 -bottom-2 flex flex-wrap items-center justify-center gap-2.5 px-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-violet-400/35 bg-[#090d1a]/80 px-3.5 py-1.5 text-xs font-semibold text-white shadow-lg shadow-violet-900/30 backdrop-blur-md">
+                <Cpu className="h-3.5 w-3.5 text-violet-300" />
+                <span>Software &amp; Python Developer</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-400/35 bg-[#090d1a]/80 px-3.5 py-1.5 text-xs font-semibold text-blue-200 shadow-lg shadow-blue-900/30 backdrop-blur-md">
+                <Sparkles className="h-3.5 w-3.5 text-cyan-300" />
+                <span>AI / ML &amp; Generative AI</span>
+              </span>
             </div>
           </div>
         </motion.div>

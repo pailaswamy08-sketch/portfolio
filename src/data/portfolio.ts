@@ -62,11 +62,11 @@ export const PORTFOLIO_DATA = {
     college: 'KL University, Andhra Pradesh, India',
     degree: 'B.Tech – Computer Science and Engineering',
     profileImage: {
-      src: '/images/profile-placeholder.svg',
-      alt: 'Swamy Pyla — Editable Profile Photo Placeholder',
-      isPlaceholder: true,
+      src: '/images/swamy-profile.webp',
+      alt: 'Swamy Pyla — Software & Python Developer',
+      isPlaceholder: false,
       editHint:
-        'Replace /public/images/profile-placeholder.svg or update personal.profileImage.src in src/data/portfolio.ts',
+        'Replace /public/images/swamy-profile.webp or update personal.profileImage.src in src/data/portfolio.ts',
     },
   },
 
