@@ -86,15 +86,15 @@ export function Hero({ onPlaceholderClick }: HeroProps) {
   return (
     <section
       id="home"
-      className="relative mx-auto max-w-6xl px-4 pt-12 pb-20 sm:px-6 sm:pt-18 sm:pb-28 lg:px-8"
+      className="relative mx-auto flex min-h-[calc(100vh-4.5rem)] max-w-7xl items-center px-4 pt-10 pb-16 sm:px-6 sm:pt-14 sm:pb-24 lg:px-8"
     >
-      <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
+      <div className="grid w-full items-center gap-10 lg:grid-cols-12 lg:gap-6">
         {/* Left Content */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="relative z-10 lg:col-span-7"
+          className="relative z-10 lg:col-span-6"
         >
           {/* Status badge */}
           <div className="mb-6 inline-flex flex-wrap items-center gap-2 rounded-full border border-violet-400/25 bg-violet-500/10 px-4 py-1.5 text-xs font-medium text-violet-200 backdrop-blur-md">
@@ -213,27 +213,27 @@ export function Hero({ onPlaceholderClick }: HeroProps) {
           </div>
         </motion.div>
 
-        {/* Right Portrait — Pure Edge-Shaded Integration (Zero Box Edges) */}
+        {/* Right Portrait — Expanded Front-Page Presence with Soft Edge Shading */}
         <motion.div
           initial={{ opacity: 0, scale: 0.96, y: 18 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mx-auto flex w-full max-w-md items-center justify-center lg:col-span-5 lg:max-w-none"
+          className="relative mx-auto flex w-full max-w-xl items-center justify-center lg:col-span-6 lg:max-w-none lg:justify-end"
         >
           {/* Ambient back-glow aura behind portrait */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-6 -z-10 rounded-full bg-gradient-to-tr from-violet-600/30 via-blue-500/20 to-cyan-400/20 blur-[80px]"
+            className="pointer-events-none absolute inset-4 -z-10 rounded-full bg-gradient-to-tr from-violet-600/30 via-blue-500/20 to-cyan-400/20 blur-[90px]"
           />
 
-          <div className="relative w-full max-w-[460px]">
+          <div className="relative w-full max-w-[540px] lg:w-[110%] lg:max-w-[640px] lg:-mr-8">
             <div
               className="relative"
               style={{
                 maskImage:
-                  'radial-gradient(ellipse 48% 48% at 50% 47%, rgba(0,0,0,1) 36%, rgba(0,0,0,0.62) 64%, rgba(0,0,0,0.18) 84%, rgba(0,0,0,0) 97%)',
+                  'radial-gradient(ellipse 50% 50% at 50% 46%, rgba(0,0,0,1) 52%, rgba(0,0,0,0.68) 76%, rgba(0,0,0,0.2) 90%, rgba(0,0,0,0) 99%)',
                 WebkitMaskImage:
-                  'radial-gradient(ellipse 48% 48% at 50% 47%, rgba(0,0,0,1) 36%, rgba(0,0,0,0.62) 64%, rgba(0,0,0,0.18) 84%, rgba(0,0,0,0) 97%)',
+                  'radial-gradient(ellipse 50% 50% at 50% 46%, rgba(0,0,0,1) 52%, rgba(0,0,0,0.68) 76%, rgba(0,0,0,0.2) 90%, rgba(0,0,0,0) 99%)',
               }}
             >
               <img
@@ -247,7 +247,7 @@ export function Hero({ onPlaceholderClick }: HeroProps) {
                 className="pointer-events-none absolute inset-0"
                 style={{
                   background:
-                    'radial-gradient(ellipse 52% 52% at 50% 47%, transparent 40%, rgba(6, 8, 16, 0.55) 70%, #060810 96%)',
+                    'radial-gradient(ellipse 52% 52% at 50% 46%, transparent 56%, rgba(6, 8, 16, 0.5) 80%, #060810 99%)',
                 }}
               />
             </div>
