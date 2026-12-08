@@ -3,7 +3,6 @@ import {
   ArrowRight,
   BrainCircuit,
   Code2,
-  Cpu,
   Download,
   Mail,
   Sparkles,
@@ -214,56 +213,43 @@ export function Hero({ onPlaceholderClick }: HeroProps) {
           </div>
         </motion.div>
 
-        {/* Right Portrait — Blended Seamlessly Into Background (No Box Frame) */}
+        {/* Right Portrait — Pure Edge-Shaded Integration (Zero Box Edges) */}
         <motion.div
           initial={{ opacity: 0, scale: 0.96, y: 18 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
           className="relative mx-auto flex w-full max-w-md items-center justify-center lg:col-span-5 lg:max-w-none"
         >
-          {/* Ambient back-glow aura */}
+          {/* Ambient back-glow aura behind portrait */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-4 -z-10 rounded-full bg-gradient-to-tr from-violet-600/35 via-blue-500/25 to-cyan-400/25 blur-[72px]"
+            className="pointer-events-none absolute inset-6 -z-10 rounded-full bg-gradient-to-tr from-violet-600/30 via-blue-500/20 to-cyan-400/20 blur-[80px]"
           />
 
-          {/* Frameless, edge-feathered portrait */}
-          <div className="relative w-full max-w-[440px]">
+          <div className="relative w-full max-w-[460px]">
             <div
-              className="relative overflow-hidden"
+              className="relative"
               style={{
                 maskImage:
-                  'radial-gradient(ellipse 76% 80% at 50% 44%, rgba(0,0,0,1) 46%, rgba(0,0,0,0.65) 68%, rgba(0,0,0,0) 98%)',
+                  'radial-gradient(ellipse 48% 48% at 50% 47%, rgba(0,0,0,1) 36%, rgba(0,0,0,0.62) 64%, rgba(0,0,0,0.18) 84%, rgba(0,0,0,0) 97%)',
                 WebkitMaskImage:
-                  'radial-gradient(ellipse 76% 80% at 50% 44%, rgba(0,0,0,1) 46%, rgba(0,0,0,0.65) 68%, rgba(0,0,0,0) 98%)',
+                  'radial-gradient(ellipse 48% 48% at 50% 47%, rgba(0,0,0,1) 36%, rgba(0,0,0,0.62) 64%, rgba(0,0,0,0.18) 84%, rgba(0,0,0,0) 97%)',
               }}
             >
               <img
                 src={PORTFOLIO_DATA.personal.profileImage.src}
                 alt={PORTFOLIO_DATA.personal.profileImage.alt}
-                className="aspect-[4/4.4] w-full scale-[1.03] object-cover object-top brightness-105 contrast-105"
+                className="aspect-square w-full object-cover object-top brightness-105 contrast-105"
               />
-              {/* Subtle atmospheric dark-navy tint on bottom & side edges */}
+              {/* Soft radial vignette shading edges directly into #060810 */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060810] via-transparent to-[#060810]/30"
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  background:
+                    'radial-gradient(ellipse 52% 52% at 50% 47%, transparent 40%, rgba(6, 8, 16, 0.55) 70%, #060810 96%)',
+                }}
               />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#060810]/60 via-transparent to-[#060810]/60"
-              />
-            </div>
-
-            {/* Subtle floating highlight badges (not a box frame) */}
-            <div className="pointer-events-none absolute inset-x-0 -bottom-2 flex flex-wrap items-center justify-center gap-2.5 px-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-violet-400/35 bg-[#090d1a]/80 px-3.5 py-1.5 text-xs font-semibold text-white shadow-lg shadow-violet-900/30 backdrop-blur-md">
-                <Cpu className="h-3.5 w-3.5 text-violet-300" />
-                <span>Software &amp; Python Developer</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-400/35 bg-[#090d1a]/80 px-3.5 py-1.5 text-xs font-semibold text-blue-200 shadow-lg shadow-blue-900/30 backdrop-blur-md">
-                <Sparkles className="h-3.5 w-3.5 text-cyan-300" />
-                <span>AI / ML &amp; Generative AI</span>
-              </span>
             </div>
           </div>
         </motion.div>
