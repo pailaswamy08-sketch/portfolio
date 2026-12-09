@@ -15,7 +15,6 @@ import { SmartLink } from './SmartLink';
 
 interface HeroProps {
   onPlaceholderClick: (link: PlaceholderLink) => void;
-  onEmailClick: (emailAddress: string) => void;
 }
 
 const HERO_HIGHLIGHTS = [
@@ -81,7 +80,7 @@ function useTypingEffect(words: readonly string[]) {
   return currentWord.slice(0, charIndex);
 }
 
-export function Hero({ onPlaceholderClick, onEmailClick }: HeroProps) {
+export function Hero({ onPlaceholderClick }: HeroProps) {
   const typedRole = useTypingEffect(PORTFOLIO_DATA.personal.animatedRoles);
 
   return (
@@ -208,7 +207,6 @@ export function Hero({ onPlaceholderClick, onEmailClick }: HeroProps) {
             <SmartLink
               link={PORTFOLIO_DATA.socials.email}
               onPlaceholderClick={onPlaceholderClick}
-              onEmailClick={onEmailClick}
               ariaLabel={
                 PORTFOLIO_DATA.socials.email.isPlaceholder
                   ? 'Email Placeholder'

@@ -87,7 +87,7 @@ export const PORTFOLIO_DATA = {
     } satisfies PlaceholderLink,
     email: {
       label: 'Email',
-      url: 'mailto:pailaswamy08@gmail.com',
+      url: 'https://mail.google.com/',
       isPlaceholder: false,
       placeholderDisplay: 'pailaswamy08@gmail.com',
       editLocationHint: 'socials.email in src/data/portfolio.ts',

@@ -4,7 +4,6 @@ import type { PlaceholderLink } from '../data/portfolio';
 interface SmartLinkProps {
   link: PlaceholderLink;
   onPlaceholderClick: (link: PlaceholderLink) => void;
-  onEmailClick?: (emailAddress: string) => void;
   className?: string;
   children: ReactNode;
   ariaLabel?: string;
@@ -13,7 +12,6 @@ interface SmartLinkProps {
 export function SmartLink({
   link,
   onPlaceholderClick,
-  onEmailClick,
   className = '',
   children,
   ariaLabel,
@@ -32,27 +30,11 @@ export function SmartLink({
     );
   }
 
-  const isMailto = link.url.startsWith('mailto:');
-
-  if (isMailto && onEmailClick) {
-    const emailAddress = link.url.replace(/^mailto:/i, '').split('?')[0];
-    return (
-      <button
-        type="button"
-        onClick={() => onEmailClick(emailAddress)}
-        aria-label={ariaLabel ?? `Email ${emailAddress}`}
-        className={className}
-      >
-        {children}
-      </button>
-    );
-  }
-
   return (
     <a
       href={link.url}
-      target={isMailto ? undefined : '_blank'}
-      rel={isMailto ? undefined : 'noopener noreferrer'}
+      target="_blank"
+      rel="noopener noreferrer"
       aria-label={ariaLabel ?? link.label}
       className={className}
     >

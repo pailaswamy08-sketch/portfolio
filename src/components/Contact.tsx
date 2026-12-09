@@ -14,7 +14,6 @@ import { SmartLink } from './SmartLink';
 
 interface ContactProps {
   onPlaceholderClick: (link: PlaceholderLink) => void;
-  onEmailClick: (emailAddress: string) => void;
 }
 
 interface FormValues {
@@ -58,7 +57,7 @@ function validateForm(values: FormValues): FormErrors {
   return errors;
 }
 
-export function Contact({ onPlaceholderClick, onEmailClick }: ContactProps) {
+export function Contact({ onPlaceholderClick }: ContactProps) {
   const [values, setValues] = useState<FormValues>(INITIAL_VALUES);
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitState, setSubmitState] = useState<SubmitState>({ status: 'idle' });
@@ -160,7 +159,6 @@ export function Contact({ onPlaceholderClick, onEmailClick }: ContactProps) {
               <SmartLink
                 link={PORTFOLIO_DATA.socials.email}
                 onPlaceholderClick={onPlaceholderClick}
-                onEmailClick={onEmailClick}
                 className="flex w-full items-center gap-3.5 rounded-2xl border border-slate-800/90 bg-slate-950/65 p-4 text-left transition hover:border-cyan-400/40 hover:bg-slate-900/75"
               >
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyan-400/25 bg-cyan-500/10 text-cyan-300">
@@ -347,14 +345,10 @@ export function Contact({ onPlaceholderClick, onEmailClick }: ContactProps) {
                   <div className="space-y-2.5">
                     <p>{submitState.message}</p>
                     <div className="flex flex-wrap gap-2">
-                      {!PORTFOLIO_DATA.socials.email.isPlaceholder &&
-                      PORTFOLIO_DATA.socials.email.url.startsWith('mailto:') ? (
+                      {!PORTFOLIO_DATA.socials.email.isPlaceholder ? (
                         <a
                           href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
-                            PORTFOLIO_DATA.socials.email.url.replace(
-                              /^mailto:/i,
-                              ''
-                            )
+                            PORTFOLIO_DATA.socials.email.placeholderDisplay
                           )}&su=${encodeURIComponent(
                             values.subject
                           )}&body=${encodeURIComponent(
