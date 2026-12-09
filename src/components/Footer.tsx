@@ -7,9 +7,10 @@ const CURRENT_YEAR = new Date().getFullYear();
 
 interface FooterProps {
   onPlaceholderClick: (link: PlaceholderLink) => void;
+  onEmailClick: (emailAddress: string) => void;
 }
 
-export function Footer({ onPlaceholderClick }: FooterProps) {
+export function Footer({ onPlaceholderClick, onEmailClick }: FooterProps) {
   return (
     <footer className="border-t border-slate-800/80 bg-[#05070e]/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-8 sm:flex-row sm:px-6 lg:px-8">
@@ -45,7 +46,8 @@ export function Footer({ onPlaceholderClick }: FooterProps) {
           <SmartLink
             link={PORTFOLIO_DATA.socials.email}
             onPlaceholderClick={onPlaceholderClick}
-            ariaLabel="Email Placeholder"
+            onEmailClick={onEmailClick}
+            ariaLabel="Email Swamy Pyla"
             className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-800 bg-slate-900/70 text-slate-300 transition hover:border-cyan-400/50 hover:text-white"
           >
             <Mail className="h-4 w-4" />

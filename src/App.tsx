@@ -3,6 +3,7 @@ import { About } from './components/About';
 import { AmbientBackground } from './components/AmbientBackground';
 import { Contact } from './components/Contact';
 import { Education } from './components/Education';
+import { EmailModal } from './components/EmailModal';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
@@ -17,6 +18,7 @@ export function App() {
   const [activeSection, setActiveSection] = useState<string>('home');
   const [placeholderItem, setPlaceholderItem] =
     useState<PlaceholderLink | null>(null);
+  const [activeEmail, setActiveEmail] = useState<string | null>(null);
   const [resumePreviewOpen, setResumePreviewOpen] = useState(false);
 
   useEffect(() => {
@@ -66,20 +68,34 @@ export function App() {
       <Navbar activeSection={activeSection} />
 
       <main>
-        <Hero onPlaceholderClick={setPlaceholderItem} />
+        <Hero
+          onPlaceholderClick={setPlaceholderItem}
+          onEmailClick={setActiveEmail}
+        />
         <About />
         <Skills />
         <Projects onPlaceholderClick={setPlaceholderItem} />
         <Education />
         <Resume onOpenPreview={() => setResumePreviewOpen(true)} />
-        <Contact onPlaceholderClick={setPlaceholderItem} />
+        <Contact
+          onPlaceholderClick={setPlaceholderItem}
+          onEmailClick={setActiveEmail}
+        />
       </main>
 
-      <Footer onPlaceholderClick={setPlaceholderItem} />
+      <Footer
+        onPlaceholderClick={setPlaceholderItem}
+        onEmailClick={setActiveEmail}
+      />
 
       <PlaceholderModal
         item={placeholderItem}
         onClose={() => setPlaceholderItem(null)}
+      />
+
+      <EmailModal
+        email={activeEmail}
+        onClose={() => setActiveEmail(null)}
       />
 
       <ResumeModal

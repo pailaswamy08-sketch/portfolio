@@ -14,6 +14,7 @@ import { SmartLink } from './SmartLink';
 
 interface ContactProps {
   onPlaceholderClick: (link: PlaceholderLink) => void;
+  onEmailClick: (emailAddress: string) => void;
 }
 
 interface FormValues {
@@ -57,7 +58,7 @@ function validateForm(values: FormValues): FormErrors {
   return errors;
 }
 
-export function Contact({ onPlaceholderClick }: ContactProps) {
+export function Contact({ onPlaceholderClick, onEmailClick }: ContactProps) {
   const [values, setValues] = useState<FormValues>(INITIAL_VALUES);
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitState, setSubmitState] = useState<SubmitState>({ status: 'idle' });
@@ -155,10 +156,11 @@ export function Contact({ onPlaceholderClick }: ContactProps) {
             </p>
 
             <div className="mt-6 space-y-3.5">
-              {/* Email Placeholder */}
+              {/* Email */}
               <SmartLink
                 link={PORTFOLIO_DATA.socials.email}
                 onPlaceholderClick={onPlaceholderClick}
+                onEmailClick={onEmailClick}
                 className="flex w-full items-center gap-3.5 rounded-2xl border border-slate-800/90 bg-slate-950/65 p-4 text-left transition hover:border-cyan-400/40 hover:bg-slate-900/75"
               >
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyan-400/25 bg-cyan-500/10 text-cyan-300">
@@ -342,25 +344,49 @@ export function Contact({ onPlaceholderClick }: ContactProps) {
               >
                 <div className="flex items-start gap-2.5">
                   <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
-                  <div className="space-y-2">
+                  <div className="space-y-2.5">
                     <p>{submitState.message}</p>
-                    <button
-                      type="button"
-                      onClick={handleCopyMessage}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-amber-300/30 bg-amber-400/15 px-3 py-1.5 font-mono text-[11px] font-medium text-amber-100 transition hover:bg-amber-400/25"
-                    >
-                      {copiedMessage ? (
-                        <>
-                          <Check className="h-3.5 w-3.5" />
-                          <span>Copied to clipboard</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="h-3.5 w-3.5" />
-                          <span>Copy formatted message</span>
-                        </>
-                      )}
-                    </button>
+                    <div className="flex flex-wrap gap-2">
+                      {!PORTFOLIO_DATA.socials.email.isPlaceholder &&
+                      PORTFOLIO_DATA.socials.email.url.startsWith('mailto:') ? (
+                        <a
+                          href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+                            PORTFOLIO_DATA.socials.email.url.replace(
+                              /^mailto:/i,
+                              ''
+                            )
+                          )}&su=${encodeURIComponent(
+                            values.subject
+                          )}&body=${encodeURIComponent(
+                            `From: ${values.name} (${values.email})\n\n${values.message}`
+                          )}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-violet-600 to-blue-600 px-3 py-1.5 font-mono text-[11px] font-semibold text-white transition hover:brightness-110"
+                        >
+                          <Send className="h-3.5 w-3.5" />
+                          <span>Send via Gmail</span>
+                        </a>
+                      ) : null}
+
+                      <button
+                        type="button"
+                        onClick={handleCopyMessage}
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-amber-300/30 bg-amber-400/15 px-3 py-1.5 font-mono text-[11px] font-medium text-amber-100 transition hover:bg-amber-400/25"
+                      >
+                        {copiedMessage ? (
+                          <>
+                            <Check className="h-3.5 w-3.5" />
+                            <span>Copied to clipboard</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-3.5 w-3.5" />
+                            <span>Copy formatted message</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>

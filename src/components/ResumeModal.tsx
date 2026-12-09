@@ -128,7 +128,11 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
                         '[Editable Placeholder]'
                       ) : (
                         <a
-                          href={PORTFOLIO_DATA.socials.email.url}
+                          href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+                            PORTFOLIO_DATA.socials.email.placeholderDisplay
+                          )}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
                           className="text-blue-700 underline"
                         >
                           {PORTFOLIO_DATA.socials.email.placeholderDisplay}
