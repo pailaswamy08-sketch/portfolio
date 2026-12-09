@@ -122,9 +122,35 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
                       </a>
                     </span>
                     <span>•</span>
-                    <span>Email: [Editable Placeholder]</span>
+                    <span>
+                      Email:{' '}
+                      {PORTFOLIO_DATA.socials.email.isPlaceholder ? (
+                        '[Editable Placeholder]'
+                      ) : (
+                        <a
+                          href={PORTFOLIO_DATA.socials.email.url}
+                          className="text-blue-700 underline"
+                        >
+                          {PORTFOLIO_DATA.socials.email.placeholderDisplay}
+                        </a>
+                      )}
+                    </span>
                     <span>•</span>
-                    <span>LinkedIn: [Editable Placeholder]</span>
+                    <span>
+                      LinkedIn:{' '}
+                      {PORTFOLIO_DATA.socials.linkedin.isPlaceholder ? (
+                        '[Editable Placeholder]'
+                      ) : (
+                        <a
+                          href={PORTFOLIO_DATA.socials.linkedin.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-blue-700 underline"
+                        >
+                          {PORTFOLIO_DATA.socials.linkedin.placeholderDisplay}
+                        </a>
+                      )}
+                    </span>
                   </div>
                 </div>
 

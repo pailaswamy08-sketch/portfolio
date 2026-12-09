@@ -188,27 +188,39 @@ export function Hero({ onPlaceholderClick }: HeroProps) {
             <SmartLink
               link={PORTFOLIO_DATA.socials.linkedin}
               onPlaceholderClick={onPlaceholderClick}
-              ariaLabel="LinkedIn Profile Placeholder"
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/60 px-3.5 py-2 text-xs font-medium text-slate-300 transition hover:border-blue-400/50 hover:bg-slate-800/80 hover:text-white"
+              ariaLabel={
+                PORTFOLIO_DATA.socials.linkedin.isPlaceholder
+                  ? 'LinkedIn Profile Placeholder'
+                  : 'LinkedIn Profile'
+              }
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/60 px-3.5 py-2 text-xs font-medium text-slate-200 transition hover:border-blue-400/50 hover:bg-slate-800/80 hover:text-white"
             >
               <LinkedInIcon className="h-4 w-4 text-blue-400" />
               <span>LinkedIn</span>
-              <span className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] text-slate-400">
-                Placeholder
-              </span>
+              {PORTFOLIO_DATA.socials.linkedin.isPlaceholder ? (
+                <span className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] text-slate-400">
+                  Placeholder
+                </span>
+              ) : null}
             </SmartLink>
 
             <SmartLink
               link={PORTFOLIO_DATA.socials.email}
               onPlaceholderClick={onPlaceholderClick}
-              ariaLabel="Email Placeholder"
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/60 px-3.5 py-2 text-xs font-medium text-slate-300 transition hover:border-cyan-400/50 hover:bg-slate-800/80 hover:text-white"
+              ariaLabel={
+                PORTFOLIO_DATA.socials.email.isPlaceholder
+                  ? 'Email Placeholder'
+                  : 'Send Email'
+              }
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/60 px-3.5 py-2 text-xs font-medium text-slate-200 transition hover:border-cyan-400/50 hover:bg-slate-800/80 hover:text-white"
             >
               <Mail className="h-4 w-4 text-cyan-300" />
               <span>Email</span>
-              <span className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] text-slate-400">
-                Placeholder
-              </span>
+              {PORTFOLIO_DATA.socials.email.isPlaceholder ? (
+                <span className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] text-slate-400">
+                  Placeholder
+                </span>
+              ) : null}
             </SmartLink>
           </div>
         </motion.div>

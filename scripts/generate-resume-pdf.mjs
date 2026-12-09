@@ -68,7 +68,7 @@ textLine('Aspiring Software Developer / Python Developer (Fresher)', left, y, 'F
 y -= 14;
 textLine('KL University, Andhra Pradesh, India  |  GitHub: https://github.com/pailaswamy08-sketch', left, y, 'F1', 9, '0.30 0.35 0.42');
 y -= 12;
-textLine('Email: [Editable Placeholder]  |  LinkedIn: [Editable Placeholder]', left, y, 'F1', 9, '0.30 0.35 0.42');
+textLine('Email: pailaswamy08@gmail.com  |  LinkedIn: linkedin.com/in/swamy-paila-38191a36a', left, y, 'F1', 9, '0.30 0.35 0.42');
 y -= 8;
 divider(y, 1.3, '0.15 0.18 0.25');
 

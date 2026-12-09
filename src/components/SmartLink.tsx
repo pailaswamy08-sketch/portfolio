@@ -30,11 +30,13 @@ export function SmartLink({
     );
   }
 
+  const isMailto = link.url.startsWith('mailto:');
+
   return (
     <a
       href={link.url}
-      target="_blank"
-      rel="noopener noreferrer"
+      target={isMailto ? undefined : '_blank'}
+      rel={isMailto ? undefined : 'noopener noreferrer'}
       aria-label={ariaLabel ?? link.label}
       className={className}
     >
