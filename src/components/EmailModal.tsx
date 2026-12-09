@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { Check, Copy, ExternalLink, Mail, Send, X } from 'lucide-react';
+import { Check, Copy, ExternalLink, Globe, Mail, Send, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
 interface EmailModalProps {
@@ -32,9 +32,14 @@ export function EmailModal({ email, onClose }: EmailModalProps) {
     }
   };
 
+  const encodedEmail = email ? encodeURIComponent(email) : '';
   const gmailUrl = email
-    ? `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`
+    ? `https://mail.google.com/mail/?view=cm&fs=1&to=${encodedEmail}`
     : '#';
+  const outlookUrl = email
+    ? `https://outlook.live.com/mail/0/deeplink/compose?to=${encodedEmail}`
+    : '#';
+  const edgeUrl = email ? `microsoft-edge:${gmailUrl}` : '#';
   const mailtoUrl = email ? `mailto:${email}` : '#';
 
   return (
@@ -117,6 +122,26 @@ export function EmailModal({ email, onClose }: EmailModalProps) {
               >
                 <Send className="h-4 w-4" />
                 <span>Compose in Gmail (Web)</span>
+              </a>
+
+              <a
+                href={outlookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={onClose}
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-blue-400/35 bg-blue-500/12 px-4 py-2.5 text-sm font-medium text-blue-200 transition hover:border-blue-400/60 hover:text-white"
+              >
+                <Mail className="h-4 w-4 text-blue-300" />
+                <span>Compose in Microsoft Outlook</span>
+              </a>
+
+              <a
+                href={edgeUrl}
+                onClick={onClose}
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700/80 bg-slate-900/75 px-4 py-2.5 text-sm font-medium text-slate-200 transition hover:border-sky-400/50 hover:text-white"
+              >
+                <Globe className="h-4 w-4 text-sky-300" />
+                <span>Open in Microsoft Edge (Windows)</span>
               </a>
 
               <a
