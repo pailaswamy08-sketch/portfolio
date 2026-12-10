@@ -124,6 +124,27 @@
   animation: floatSlow 19s ease-in-out infinite reverse;
 }
 
+/* Glowing Skill Pill Badges */
+.skill-pill {
+  background: var(--pill-bg, rgba(139, 92, 246, 0.12));
+  border: 1px solid var(--pill-border, rgba(139, 92, 246, 0.35));
+  box-shadow: 0 0 14px -4px var(--pill-glow, rgba(139, 92, 246, 0.35));
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 240ms ease,
+    border-color 240ms ease,
+    box-shadow 240ms ease;
+}
+
+.skill-pill:hover {
+  transform: scale(1.04) translateY(-1px);
+  background: var(--pill-bg-hover, rgba(139, 92, 246, 0.22));
+  border-color: var(--pill-border-hover, rgba(139, 92, 246, 0.68));
+  box-shadow:
+    0 0 22px -2px var(--pill-glow-hover, rgba(139, 92, 246, 0.65)),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -132,7 +153,8 @@
   .animate-float-slower {
     animation: none;
   }
-  .glass-card-hover:hover {
+  .glass-card-hover:hover,
+  .skill-pill:hover {
     transform: none;
   }
 }
