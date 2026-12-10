@@ -8,7 +8,7 @@ export interface PlaceholderLink {
 
 export interface SkillItem {
   name: string;
-  status: string;
+  sublabel?: string;
 }
 
 export interface SkillCategory {
@@ -156,82 +156,87 @@ export const PORTFOLIO_DATA = {
 
   skills: {
     heading: 'Technical Skills',
-    subheading:
-      'Foundational computer science knowledge, backend development tools, and technologies I am actively building with and learning.',
+    subheading: 'Technologies and tools I use to build, learn, and explore.',
     categories: [
       {
         id: 'languages',
         title: 'Programming Languages',
-        subtitle: 'Primary language & problem solving',
+        subtitle: 'Write clean and efficient code.',
         iconName: 'code',
         accent: 'violet',
         items: [
-          { name: 'Python', status: 'Core Focus' },
+          { name: 'Python', sublabel: '(Intermediate)' },
+          { name: 'C', sublabel: '(Intermediate)' },
         ],
       },
       {
         id: 'backend',
-        title: 'Python Web & Backend',
-        subtitle: 'Frameworks & API architecture',
+        title: 'Backend Development',
+        subtitle: 'Build scalable web applications.',
         iconName: 'server',
         accent: 'blue',
         items: [
-          { name: 'FastAPI', status: 'Learning' },
-          { name: 'Flask', status: 'Learning' },
-          { name: 'Django', status: 'Exploring' },
-          { name: 'REST APIs', status: 'Academic Projects' },
+          { name: 'FastAPI' },
+          { name: 'Django' },
+          { name: 'Flask' },
+        ],
+      },
+      {
+        id: 'database',
+        title: 'Database Technologies',
+        subtitle: 'Manage and work with data.',
+        iconName: 'database',
+        accent: 'indigo',
+        items: [
+          { name: 'SQL', sublabel: '(Beginner)' },
+          { name: 'MySQL' },
+          { name: 'PostgreSQL' },
         ],
       },
       {
         id: 'fundamentals',
         title: 'Computer Science Fundamentals',
-        subtitle: 'Problem-solving & system concepts',
+        subtitle: 'Strong foundation in core concepts.',
         iconName: 'cpu',
         accent: 'cyan',
         items: [
-          { name: 'Data Structures and Algorithms', status: 'Core Study' },
-          { name: 'Object-Oriented Programming', status: 'Core Focus' },
-          { name: 'Microservices Architecture', status: 'Academic Projects' },
-        ],
-      },
-      {
-        id: 'database',
-        title: 'Database',
-        subtitle: 'Relational modeling & querying',
-        iconName: 'database',
-        accent: 'indigo',
-        items: [
-          { name: 'SQL', status: 'Academic Projects' },
-          { name: 'DBMS', status: 'Core Study' },
+          { name: 'DSA' },
+          { name: 'OOP' },
+          { name: 'DBMS' },
+          { name: 'Operating Systems' },
+          { name: 'Computer Networks' },
         ],
       },
       {
         id: 'tools',
         title: 'Development Tools',
-        subtitle: 'Notebooks, version control & docs',
+        subtitle: 'Tools for productive development.',
         iconName: 'wrench',
         accent: 'violet',
         items: [
-          { name: 'Git', status: 'Daily Workflow' },
-          { name: 'GitHub', status: 'Daily Workflow' },
-          { name: 'Jupyter Notebook', status: 'Python & AI' },
-          { name: 'Swagger', status: 'API Docs' },
-          { name: 'Overleaf', status: 'LaTeX Docs' },
+          { name: 'Git' },
+          { name: 'GitHub' },
+          { name: 'VS Code' },
+          { name: 'Google Colab' },
+          { name: 'Swagger' },
+          { name: 'Postman' },
+          { name: 'Antigravity IDE' },
         ],
       },
       {
         id: 'interests',
-        title: 'Python AI, ML & GenAI',
-        subtitle: 'Libraries & emerging AI areas',
+        title: 'AI, ML & Generative AI',
+        subtitle: 'Explore intelligent solutions.',
         iconName: 'sparkles',
         accent: 'blue',
         items: [
-          { name: 'NumPy', status: 'Learning' },
-          { name: 'Pandas', status: 'Learning' },
-          { name: 'Scikit-learn', status: 'Exploring' },
-          { name: 'Artificial Intelligence', status: 'Exploring' },
-          { name: 'Machine Learning', status: 'Exploring' },
-          { name: 'Generative AI', status: 'Learning & Exploring' },
+          { name: 'Generative AI' },
+          { name: 'Machine Learning' },
+          { name: 'NLP' },
+          { name: 'LLMs' },
+          { name: 'NumPy' },
+          { name: 'Pandas' },
+          { name: 'Prompt Engineering' },
         ],
       },
     ] satisfies SkillCategory[],
