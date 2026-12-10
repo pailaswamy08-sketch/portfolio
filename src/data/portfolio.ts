@@ -114,27 +114,42 @@ export const PORTFOLIO_DATA = {
     cards: [
       {
         title: 'Education',
-        description:
-          '3rd Year B.Tech student in Computer Science and Engineering at KL University, Andhra Pradesh, India.',
         iconName: 'graduation' as const,
+        bullets: [
+          'B.Tech – Computer Science and Engineering',
+          'KL University',
+          '3rd Year Student',
+          'Andhra Pradesh, India',
+        ],
       },
       {
-        title: 'Technical Interests',
-        description:
-          'Python programming, FastAPI & Flask backend APIs, Data & ML libraries (NumPy, Pandas), Artificial Intelligence, and Generative AI.',
+        title: 'Technical Skills',
         iconName: 'layers' as const,
+        bullets: [
+          'Python Programming',
+          'FastAPI, Flask & Django',
+          'SQL & DBMS',
+          'Data Structures & Algorithms',
+          'Backend Development',
+          'AI & Machine Learning',
+        ],
       },
       {
-        title: 'Career Goals',
-        description:
-          'Seeking Fresher Software Developer and Python Developer opportunities to contribute to real-world engineering teams.',
+        title: 'Career Objective',
         iconName: 'target' as const,
+        description:
+          'Aspiring Software Developer with an interest in building scalable applications and intelligent solutions. Looking for opportunities to work on real-world projects.',
       },
       {
-        title: 'Learning Journey',
-        description:
-          'Strengthening Data Structures, OOP, and SQL with Python while learning FastAPI, Flask, Django, Scikit-learn, and Generative AI workflows.',
-        iconName: 'compass' as const,
+        title: 'Currently Exploring',
+        iconName: 'rocket' as const,
+        bullets: [
+          'Generative AI',
+          'Large Language Models (LLMs)',
+          'AI Application Development',
+          'Machine Learning',
+          'Backend Architecture',
+        ],
       },
     ],
   },

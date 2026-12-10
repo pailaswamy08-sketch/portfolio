@@ -11,7 +11,31 @@ import {
 import { useEffect, useState } from 'react';
 import { PORTFOLIO_DATA, type PlaceholderLink } from '../data/portfolio';
 import { GitHubIcon, LinkedInIcon } from './BrandIcons';
+import { HighlightedText } from './HighlightedText';
 import { SmartLink } from './SmartLink';
+
+const HERO_TEXT_HIGHLIGHTS = [
+  {
+    phrase: 'KL University',
+    className: 'font-semibold text-white',
+  },
+  {
+    phrase: 'Python Development',
+    className: 'font-semibold text-violet-300',
+  },
+  {
+    phrase: 'Artificial Intelligence',
+    className: 'font-semibold text-blue-300',
+  },
+  {
+    phrase: 'Machine Learning',
+    className: 'font-semibold text-cyan-300',
+  },
+  {
+    phrase: 'Generative AI',
+    className: 'font-semibold text-violet-300',
+  },
+] as const;
 
 interface HeroProps {
   onPlaceholderClick: (link: PlaceholderLink) => void;
@@ -146,7 +170,10 @@ export function Hero({ onPlaceholderClick }: HeroProps) {
           </div>
 
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-300/90 sm:text-lg">
-            {PORTFOLIO_DATA.personal.heroIntroduction}
+            <HighlightedText
+              text={PORTFOLIO_DATA.personal.heroIntroduction}
+              rules={HERO_TEXT_HIGHLIGHTS}
+            />
           </p>
 
           {/* Primary Buttons */}
