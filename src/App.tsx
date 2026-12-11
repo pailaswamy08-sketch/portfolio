@@ -9,7 +9,6 @@ import { Navbar } from './components/Navbar';
 import { PlaceholderModal } from './components/PlaceholderModal';
 import { Projects } from './components/Projects';
 import { Resume } from './components/Resume';
-import { ResumeModal } from './components/ResumeModal';
 import { Skills } from './components/Skills';
 import { PORTFOLIO_DATA, type PlaceholderLink } from './data/portfolio';
 
@@ -17,7 +16,6 @@ export function App() {
   const [activeSection, setActiveSection] = useState<string>('home');
   const [placeholderItem, setPlaceholderItem] =
     useState<PlaceholderLink | null>(null);
-  const [resumePreviewOpen, setResumePreviewOpen] = useState(false);
 
   useEffect(() => {
     const sectionIds = PORTFOLIO_DATA.navItems.map((item) => item.id);
@@ -71,7 +69,7 @@ export function App() {
         <Skills />
         <Certifications />
         <Projects onPlaceholderClick={setPlaceholderItem} />
-        <Resume onOpenPreview={() => setResumePreviewOpen(true)} />
+        <Resume />
         <Contact onPlaceholderClick={setPlaceholderItem} />
       </main>
 
@@ -80,11 +78,6 @@ export function App() {
       <PlaceholderModal
         item={placeholderItem}
         onClose={() => setPlaceholderItem(null)}
-      />
-
-      <ResumeModal
-        open={resumePreviewOpen}
-        onClose={() => setResumePreviewOpen(false)}
       />
     </div>
   );

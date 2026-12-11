@@ -376,13 +376,13 @@ export const PORTFOLIO_DATA = {
 
   resume: {
     heading: 'My Resume',
+    subtitle:
+      'A quick overview of my technical skills, projects and career interests.',
+    role: 'Fresher | Software Developer | Generative AI Enthusiast',
     description:
-      'Explore my educational background, technical skills, academic projects, and career interests.',
-    // Editable PDF link: replace public/resume/Swamy_Pyla_Resume.pdf or change this URL
+      'Explore my academic background, technical skills and projects through my resume.',
     pdfUrl: '/resume/Swamy_Pyla_Resume.pdf',
     pdfFileName: 'Swamy_Pyla_Resume.pdf',
-    editHint:
-      'Replace public/resume/Swamy_Pyla_Resume.pdf or update resume.pdfUrl in src/data/portfolio.ts',
   },
 
   contact: {
