@@ -1,230 +1,471 @@
+import { AnimatePresence, motion } from 'framer-motion';
 import {
+  ArrowRight,
+  BarChart3,
+  CalendarCheck,
+  Car,
   CheckCircle2,
-  ChevronDown,
-  ChevronUp,
+  Code2,
   ExternalLink,
-  FolderGit2,
+  FileText,
   GraduationCap,
+  Layers,
+  Rocket,
+  ShieldCheck,
   Users,
   Wrench,
+  X,
 } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState, type CSSProperties, type ComponentType } from 'react';
+import {
+  SiDocker,
+  SiMysql,
+  SiOpenjdk,
+  SiPostgresql,
+  SiReact,
+  SiSpringboot,
+} from 'react-icons/si';
 import {
   PORTFOLIO_DATA,
   type PlaceholderLink,
   type ProjectItem,
 } from '../data/portfolio';
 import { GitHubIcon } from './BrandIcons';
-import { Reveal, SectionHeading } from './MotionPrimitives';
+import { Reveal } from './MotionPrimitives';
 import { SmartLink } from './SmartLink';
 
 interface ProjectsProps {
   onPlaceholderClick: (link: PlaceholderLink) => void;
 }
 
-function ProjectCard({
+type IconComponent = ComponentType<{ className?: string; style?: CSSProperties }>;
+
+interface PillVisual {
+  icon: IconComponent;
+  rgb: string;
+  iconColor: string;
+}
+
+function makePillStyle(visual: PillVisual): CSSProperties {
+  return {
+    '--pill-bg': `rgba(${visual.rgb}, 0.12)`,
+    '--pill-bg-hover': `rgba(${visual.rgb}, 0.24)`,
+    '--pill-border': `rgba(${visual.rgb}, 0.42)`,
+    '--pill-border-hover': `rgba(${visual.rgb}, 0.82)`,
+    '--pill-glow': `rgba(${visual.rgb}, 0.34)`,
+    '--pill-glow-hover': `rgba(${visual.rgb}, 0.68)`,
+  } as CSSProperties;
+}
+
+const FEATURE_VISUALS: Record<string, PillVisual> = {
+  'Service Bookings': {
+    icon: CalendarCheck,
+    rgb: '56, 189, 248',
+    iconColor: '#38bdf8',
+  },
+  'Maintenance History': {
+    icon: Wrench,
+    rgb: '20, 184, 166',
+    iconColor: '#2dd4bf',
+  },
+  'Dynamic Invoices': {
+    icon: FileText,
+    rgb: '99, 102, 241',
+    iconColor: '#93c5fd',
+  },
+  'Bay Allocation': {
+    icon: ShieldCheck,
+    rgb: '34, 197, 94',
+    iconColor: '#4ade80',
+  },
+  'Role-Based Access': {
+    icon: Users,
+    rgb: '168, 85, 247',
+    iconColor: '#c084fc',
+  },
+  'Admin Dashboard': {
+    icon: BarChart3,
+    rgb: '6, 182, 212',
+    iconColor: '#22d3ee',
+  },
+};
+
+const TECH_VISUALS: Record<string, PillVisual> = {
+  Java: {
+    icon: SiOpenjdk,
+    rgb: '249, 115, 22',
+    iconColor: '#fb923c',
+  },
+  'Spring Boot': {
+    icon: SiSpringboot,
+    rgb: '34, 197, 94',
+    iconColor: '#4ade80',
+  },
+  MySQL: {
+    icon: SiMysql,
+    rgb: '6, 182, 212',
+    iconColor: '#38bdf8',
+  },
+  React: {
+    icon: SiReact,
+    rgb: '56, 189, 248',
+    iconColor: '#38bdf8',
+  },
+  Eureka: {
+    icon: Layers,
+    rgb: '168, 85, 247',
+    iconColor: '#c084fc',
+  },
+  Docker: {
+    icon: SiDocker,
+    rgb: '59, 130, 246',
+    iconColor: '#60a5fa',
+  },
+  PostgreSQL: {
+    icon: SiPostgresql,
+    rgb: '99, 102, 241',
+    iconColor: '#93c5fd',
+  },
+};
+
+const DEFAULT_VISUAL: PillVisual = {
+  icon: Code2,
+  rgb: '139, 92, 246',
+  iconColor: '#c4b5fd',
+};
+
+function ProjectDetailsModal({
   project,
-  index,
+  onClose,
   onPlaceholderClick,
 }: {
-  project: ProjectItem;
-  index: number;
+  project: ProjectItem | null;
+  onClose: () => void;
   onPlaceholderClick: (link: PlaceholderLink) => void;
 }) {
-  const [expanded, setExpanded] = useState(false);
-  const previewLimit = 5;
-  const hasMoreHighlights = project.highlights.length > previewLimit;
-  const visibleHighlights = expanded
-    ? project.highlights
-    : project.highlights.slice(0, previewLimit);
+  useEffect(() => {
+    if (!project) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [project, onClose]);
 
   return (
-    <Reveal delay={index * 0.1}>
-      <article className="glass-card glass-card-hover group flex h-full flex-col overflow-hidden rounded-3xl">
-        {/* Visual Preview Header */}
-        <div className="relative overflow-hidden border-b border-slate-800/80 bg-[#070b15]">
-          <img
-            src={project.image}
-            alt={project.imageAlt}
-            loading="lazy"
-            className="aspect-[16/9.5] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-          />
-          <div className="absolute top-3.5 left-3.5 flex flex-wrap gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-violet-400/35 bg-slate-950/85 px-3 py-1 font-mono text-[11px] font-medium text-violet-200 backdrop-blur-md">
-              <GraduationCap className="h-3.5 w-3.5 text-violet-400" />
-              {project.academicLabel}
-            </span>
-            {project.role ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-400/35 bg-slate-950/85 px-3 py-1 font-mono text-[11px] font-medium text-blue-200 backdrop-blur-md">
-                <Wrench className="h-3 w-3 text-blue-400" />
-                Role: {project.role}
-              </span>
-            ) : null}
-          </div>
-        </div>
+    <AnimatePresence>
+      {project ? (
+        <motion.div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="project-details-title"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+          onClick={onClose}
+        >
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96, y: 12 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.96, y: 12 }}
+            transition={{ duration: 0.2 }}
+            onClick={(e) => e.stopPropagation()}
+            className="glass-card relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border-violet-500/40 p-6 text-slate-100 sm:p-8"
+          >
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close project details"
+              className="absolute top-4 right-4 rounded-xl p-2 text-slate-400 transition hover:bg-white/10 hover:text-white"
+            >
+              <X className="h-4 w-4" />
+            </button>
 
-        {/* Body */}
-        <div className="flex flex-1 flex-col p-6 sm:p-7">
-          <div className="mb-3 flex items-start justify-between gap-3">
-            <h3 className="font-display text-lg font-bold tracking-tight text-white sm:text-xl">
+            <div className="mb-4 flex flex-wrap items-center gap-2.5 pr-8">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/40 bg-emerald-500/15 px-3 py-1 font-mono text-xs font-medium text-emerald-300">
+                <CheckCircle2 className="h-3.5 w-3.5" />
+                {project.academicLabel}
+              </span>
+              {project.role ? (
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-violet-400/35 bg-violet-500/15 px-3 py-1 font-mono text-xs font-medium text-violet-200">
+                  <Wrench className="h-3.5 w-3.5" />
+                  My Role: {project.role}
+                </span>
+              ) : null}
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-400/35 bg-blue-500/15 px-3 py-1 font-mono text-xs font-medium text-blue-200">
+                <GraduationCap className="h-3.5 w-3.5" />
+                Academic Project
+              </span>
+            </div>
+
+            <h3
+              id="project-details-title"
+              className="font-display text-xl font-bold text-white sm:text-2xl"
+            >
               {project.fullTitle}
             </h3>
-            <FolderGit2 className="mt-1 h-5 w-5 shrink-0 text-violet-400/80" />
-          </div>
 
-          <p className="text-sm leading-relaxed text-slate-300/95 sm:text-base">
-            {project.description}
-          </p>
+            <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+              {project.description}
+            </p>
 
-          {/* Team Members if present */}
-          {project.teamMembers && project.teamMembers.length > 0 ? (
-            <div className="mt-5 rounded-2xl border border-slate-800/80 bg-slate-950/55 p-3.5">
-              <div className="mb-2 flex items-center gap-2 font-mono text-xs font-medium text-blue-300">
-                <Users className="h-3.5 w-3.5" />
-                <span>Team Members</span>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {project.teamMembers.map((member) => (
-                  <span
-                    key={member}
-                    className={`rounded-lg border px-2.5 py-1 text-xs font-medium ${
-                      member === PORTFOLIO_DATA.personal.name
-                        ? 'border-violet-400/40 bg-violet-500/15 text-violet-200'
-                        : 'border-slate-700/70 bg-slate-900/70 text-slate-300'
-                    }`}
+            <div className="mt-5 overflow-hidden rounded-2xl border border-slate-800 bg-[#070b15]">
+              <img
+                src={project.image}
+                alt={project.imageAlt}
+                className="w-full object-cover"
+              />
+            </div>
+
+            <div className="mt-6">
+              <h4 className="mb-3 border-l-2 border-violet-500 pl-3 font-display text-sm font-semibold text-white">
+                Complete Feature Highlights
+              </h4>
+              <div className="grid gap-2 sm:grid-cols-2">
+                {project.highlights.map((feature) => (
+                  <div
+                    key={feature}
+                    className="flex items-center gap-2 rounded-xl border border-slate-800/80 bg-slate-950/60 px-3 py-2 text-xs text-slate-200 sm:text-sm"
                   >
-                    {member}
-                  </span>
+                    <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
+                    <span>{feature}</span>
+                  </div>
                 ))}
               </div>
             </div>
-          ) : null}
 
-          {/* Key Features / Objectives */}
-          <div className="mt-5">
-            <h4 className="mb-2.5 font-mono text-xs font-semibold tracking-wider text-slate-400 uppercase">
-              {project.highlightsTitle}
-            </h4>
-            <ul className="grid gap-2 sm:grid-cols-2">
-              {visibleHighlights.map((item) => (
-                <li
-                  key={item}
-                  className="flex items-start gap-2 text-xs text-slate-300 sm:text-sm"
-                >
-                  <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-blue-400" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-
-            {hasMoreHighlights ? (
-              <button
-                type="button"
-                onClick={() => setExpanded((prev) => !prev)}
-                className="mt-2.5 inline-flex items-center gap-1 font-mono text-xs font-medium text-violet-300 transition hover:text-violet-200"
+            <div className="mt-6 flex flex-wrap gap-3 border-t border-slate-800 pt-5">
+              <SmartLink
+                link={project.liveDemo}
+                onPlaceholderClick={onPlaceholderClick}
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-violet-600/25 transition hover:brightness-110"
               >
-                {expanded ? (
-                  <>
-                    <span>Show fewer features</span>
-                    <ChevronUp className="h-3.5 w-3.5" />
-                  </>
-                ) : (
-                  <>
-                    <span>
-                      Show all {project.highlights.length} features
-                    </span>
-                    <ChevronDown className="h-3.5 w-3.5" />
-                  </>
-                )}
-              </button>
-            ) : null}
-          </div>
+                <ExternalLink className="h-4 w-4" />
+                <span>Live Demo</span>
+              </SmartLink>
 
-          {/* Technologies */}
-          <div className="mt-6">
-            <h4 className="mb-2.5 font-mono text-xs font-semibold tracking-wider text-slate-400 uppercase">
-              Technologies Used
-            </h4>
-            {project.technologies.length > 0 ? (
-              <div className="flex flex-wrap gap-2">
-                {project.technologies.map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded-lg border border-slate-700/80 bg-slate-900/80 px-2.5 py-1 font-mono text-xs text-slate-200 transition hover:border-violet-400/40"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            ) : (
-              <div className="rounded-xl border border-dashed border-slate-700/80 bg-slate-950/50 px-3.5 py-2.5 font-mono text-xs text-slate-400">
-                {project.technologiesPlaceholder}
-              </div>
-            )}
-          </div>
-
-          {/* Action Buttons */}
-          <div className="mt-7 flex flex-wrap gap-3 border-t border-slate-800/80 pt-5">
-            <SmartLink
-              link={project.liveDemo}
-              onPlaceholderClick={onPlaceholderClick}
-              className={`inline-flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition ${
-                project.liveDemo.isPlaceholder
-                  ? 'border border-slate-700/80 bg-slate-900/70 text-slate-300 hover:border-blue-400/50 hover:text-white'
-                  : 'bg-gradient-to-r from-violet-600 to-blue-600 text-white shadow-md shadow-violet-600/20 hover:brightness-110'
-              }`}
-            >
-              <ExternalLink className="h-4 w-4" />
-              <span>Live Demo</span>
-              {project.liveDemo.isPlaceholder ? (
-                <span className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] text-slate-400">
-                  Placeholder
-                </span>
-              ) : null}
-            </SmartLink>
-
-            <SmartLink
-              link={project.githubRepo}
-              onPlaceholderClick={onPlaceholderClick}
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-slate-700/80 bg-slate-900/70 px-4 py-2.5 text-sm font-semibold text-slate-200 transition hover:border-violet-400/50 hover:bg-slate-800/80 hover:text-white"
-            >
-              <GitHubIcon className="h-4 w-4" />
-              <span>GitHub Repo</span>
-              {project.githubRepo.isPlaceholder ? (
-                <span className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] text-slate-400">
-                  Placeholder
-                </span>
-              ) : null}
-            </SmartLink>
-          </div>
-        </div>
-      </article>
-    </Reveal>
+              <SmartLink
+                link={project.githubRepo}
+                onPlaceholderClick={onPlaceholderClick}
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-5 py-2.5 text-sm font-semibold text-slate-200 transition hover:border-violet-400/50 hover:text-white"
+              >
+                <GitHubIcon className="h-4 w-4" />
+                <span>GitHub Repo</span>
+              </SmartLink>
+            </div>
+          </motion.div>
+        </motion.div>
+      ) : null}
+    </AnimatePresence>
   );
 }
 
 export function Projects({ onPlaceholderClick }: ProjectsProps) {
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
+    null
+  );
+  const project = PORTFOLIO_DATA.projects.items[0];
+  const cardFeatures = project ? project.highlights.slice(0, 6) : [];
+
   return (
     <section
       id="projects"
       className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8"
     >
-      <SectionHeading
-        eyebrow="Academic Portfolio"
-        title={PORTFOLIO_DATA.projects.heading}
-        description={PORTFOLIO_DATA.projects.subheading}
-      />
+      {/* Section Header */}
+      <Reveal className="mx-auto mb-12 flex max-w-2xl flex-col items-center text-center">
+        <span className="inline-flex items-center gap-2 rounded-full border border-violet-400/30 bg-violet-500/10 px-4 py-1 font-mono text-xs font-medium tracking-wider text-violet-300 uppercase">
+          <Rocket className="h-3.5 w-3.5 text-violet-400" />
+          <span>My Projects</span>
+        </span>
+        <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+          My <span className="text-violet-400">Projects</span>
+        </h2>
+        <span
+          aria-hidden="true"
+          className="mt-2.5 h-1 w-14 rounded-full bg-gradient-to-r from-violet-500 to-blue-500 shadow-sm shadow-violet-500/50"
+        />
+        <p className="mt-4 text-base leading-relaxed text-slate-400 sm:text-lg">
+          {PORTFOLIO_DATA.projects.subheading}
+        </p>
+      </Reveal>
 
-      <div className="grid gap-8 lg:grid-cols-2">
-        {PORTFOLIO_DATA.projects.items.map((project, index) => (
-          <ProjectCard
-            key={project.id}
-            project={project}
-            index={index}
-            onPlaceholderClick={onPlaceholderClick}
-          />
-        ))}
-      </div>
+      {/* Single Featured PrecisionAuto Care Card */}
+      {project ? (
+        <Reveal>
+          <article className="glass-card glass-card-hover relative overflow-hidden rounded-3xl border-violet-500/40 p-6 shadow-[0_0_50px_-18px_rgba(139,92,246,0.38)] sm:p-8 lg:p-10">
+            <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+              {/* Left Content */}
+              <div className="lg:col-span-7">
+                {/* Card Header */}
+                <div className="flex flex-wrap items-start justify-between gap-4">
+                  <div className="flex items-start gap-4">
+                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-violet-400/40 bg-gradient-to-br from-violet-600/40 via-indigo-600/30 to-blue-600/30 text-white shadow-[0_0_24px_-6px_rgba(139,92,246,0.6)]">
+                      <Car className="h-7 w-7 text-violet-200" />
+                    </div>
+                    <div>
+                      <h3 className="font-display text-xl font-bold tracking-tight text-white sm:text-2xl">
+                        {project.fullTitle}
+                      </h3>
+                      <div className="mt-2 flex flex-wrap items-center gap-2">
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/40 bg-emerald-500/15 px-3 py-0.5 font-mono text-xs font-medium text-emerald-300">
+                          <CheckCircle2 className="h-3.5 w-3.5" />
+                          <span>{project.academicLabel}</span>
+                        </span>
+                        {project.role ? (
+                          <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-400/35 bg-blue-500/12 px-3 py-0.5 font-mono text-xs font-medium text-blue-200">
+                            <Wrench className="h-3 w-3 text-blue-300" />
+                            <span>Role: {project.role}</span>
+                          </span>
+                        ) : null}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Description */}
+                <p className="mt-5 text-sm leading-relaxed text-slate-300 sm:text-base">
+                  {project.description}
+                </p>
+
+                {/* Key Features */}
+                <div className="mt-6">
+                  <h4 className="mb-3 border-l-2 border-violet-500 pl-3 font-display text-sm font-semibold tracking-wide text-slate-100">
+                    {project.highlightsTitle}
+                  </h4>
+                  <div className="flex flex-wrap gap-2.5">
+                    {cardFeatures.map((feature) => {
+                      const visual =
+                        FEATURE_VISUALS[feature] ?? DEFAULT_VISUAL;
+                      const FeatureIcon = visual.icon;
+                      return (
+                        <div
+                          key={feature}
+                          style={makePillStyle(visual)}
+                          className="skill-pill inline-flex cursor-default items-center gap-2 rounded-full px-3.5 py-1.5"
+                        >
+                          <FeatureIcon
+                            className="h-3.5 w-3.5 shrink-0"
+                            style={{ color: visual.iconColor }}
+                          />
+                          <span className="text-xs font-medium text-slate-100 sm:text-sm">
+                            {feature}
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Technologies Used */}
+                <div className="mt-6">
+                  <h4 className="mb-3 border-l-2 border-violet-500 pl-3 font-display text-sm font-semibold tracking-wide text-slate-100">
+                    Technologies Used
+                  </h4>
+                  <div className="flex flex-wrap gap-2.5">
+                    {project.technologies.map((tech) => {
+                      const visual = TECH_VISUALS[tech] ?? DEFAULT_VISUAL;
+                      const TechIcon = visual.icon;
+                      return (
+                        <div
+                          key={tech}
+                          style={makePillStyle(visual)}
+                          className="skill-pill inline-flex cursor-default items-center gap-2 rounded-full px-3.5 py-1.5"
+                        >
+                          <TechIcon
+                            className="h-4 w-4 shrink-0"
+                            style={{ color: visual.iconColor }}
+                          />
+                          <span className="text-xs font-semibold text-slate-100 sm:text-sm">
+                            {tech}
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Action Buttons */}
+                <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-slate-800/80 pt-6">
+                  <SmartLink
+                    link={project.liveDemo}
+                    onPlaceholderClick={onPlaceholderClick}
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-violet-600/25 transition hover:-translate-y-0.5 hover:brightness-110"
+                  >
+                    <ExternalLink className="h-4 w-4" />
+                    <span>Live Demo</span>
+                  </SmartLink>
+
+                  <SmartLink
+                    link={project.githubRepo}
+                    onPlaceholderClick={onPlaceholderClick}
+                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700/80 bg-slate-900/80 px-5 py-2.5 text-sm font-semibold text-slate-200 transition hover:-translate-y-0.5 hover:border-violet-400/50 hover:text-white"
+                  >
+                    <GitHubIcon className="h-4 w-4" />
+                    <span>GitHub Repo</span>
+                  </SmartLink>
+
+                  <button
+                    type="button"
+                    onClick={() => setSelectedProject(project)}
+                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700/80 bg-slate-950/70 px-5 py-2.5 text-sm font-semibold text-slate-200 transition hover:-translate-y-0.5 hover:border-blue-400/50 hover:text-white"
+                  >
+                    <span>View Details</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
+
+              {/* Right Visual Preview */}
+              <div className="lg:col-span-5">
+                <div className="relative overflow-hidden rounded-2xl border border-violet-500/25 bg-[#070b15] shadow-2xl">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -inset-4 bg-gradient-to-tr from-violet-600/20 via-transparent to-blue-500/20 blur-2xl"
+                  />
+                  <img
+                    src={project.image}
+                    alt={project.imageAlt}
+                    loading="lazy"
+                    className="relative aspect-[16/11] w-full object-cover"
+                  />
+                  <div className="relative flex items-center justify-between border-t border-slate-800/80 bg-slate-950/85 px-4 py-2.5 font-mono text-xs text-slate-300">
+                    <span className="inline-flex items-center gap-1.5 text-violet-300">
+                      <GraduationCap className="h-3.5 w-3.5" />
+                      Academic Project
+                    </span>
+                    <span className="text-slate-400">Spring Boot · Eureka</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Bottom neon line */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-10 bottom-0 h-px bg-gradient-to-r from-transparent via-violet-500/65 to-transparent"
+            />
+          </article>
+        </Reveal>
+      ) : null}
+
+      {/* Bottom tagline matching screenshot */}
+      <Reveal delay={0.15} className="mt-10 flex items-center justify-center">
+        <p className="text-sm font-medium text-slate-300 sm:text-base">
+          Building innovative{' '}
+          <span className="font-semibold text-cyan-300">solutions</span> through
+          code.
+        </p>
+      </Reveal>
+
+      <ProjectDetailsModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+        onPlaceholderClick={onPlaceholderClick}
+      />
     </section>
   );
 }

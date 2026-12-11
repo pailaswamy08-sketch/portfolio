@@ -15,7 +15,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
 endobj
 6 0 obj
-<< /Length 4664 >>
+<< /Length 3795 >>
 stream
 BT /F2 20 Tf 0.07 0.09 0.15 rg 1 0 0 1 48 752 Tm (SWAMY PYLA) Tj ET
 BT /F2 10.5 Tf 0.28 0.22 0.62 rg 1 0 0 1 48 736 Tm (Aspiring Software Developer / Python Developer \(Fresher\)) Tj ET
@@ -44,22 +44,15 @@ BT /F1 9.3 Tf 0.20 0.24 0.30 rg 1 0 0 1 56 466.5 Tm (  Programming) Tj ET
 BT /F1 9.3 Tf 0.20 0.24 0.30 rg 1 0 0 1 56 454 Tm (- Database: SQL, DBMS) Tj ET
 BT /F1 9.3 Tf 0.20 0.24 0.30 rg 1 0 0 1 56 441.5 Tm (- Development Tools: Git, GitHub, Jupyter Notebook, Swagger, Overleaf) Tj ET
 BT /F1 9.3 Tf 0.20 0.24 0.30 rg 1 0 0 1 56 429 Tm (- Areas of Interest: Artificial Intelligence, Machine Learning, Generative AI) Tj ET
-BT /F2 11 Tf 0.28 0.22 0.62 rg 1 0 0 1 48 400.5 Tm (ACADEMIC PROJECTS) Tj ET
+BT /F2 11 Tf 0.28 0.22 0.62 rg 1 0 0 1 48 400.5 Tm (ACADEMIC PROJECT) Tj ET
 0.45 0.38 0.82 RG 0.9 w 48 395.5 m 564 395.5 l S
-BT /F2 10 Tf 0.08 0.10 0.16 rg 1 0 0 1 48 382.5 Tm (1. PrecisionAuto Care - Vehicle Service and Garage Management System) Tj ET
+BT /F2 10 Tf 0.08 0.10 0.16 rg 1 0 0 1 48 382.5 Tm (PrecisionAuto Care - Vehicle Service and Garage Management System) Tj ET
 BT /F2 9 Tf 0.22 0.36 0.72 rg 1 0 0 1 56 369.5 Tm (Role: Admin Portal Development  |  Live: https://precisionauto-care.vercel.app/) Tj ET
-BT /F1 9.3 Tf 0.20 0.24 0.30 rg 1 0 0 1 56 356.5 Tm (- Automotive Fleet Maintenance and Service Operations Platform enabling customer service) Tj ET
-BT /F1 9.3 Tf 0.20 0.24 0.30 rg 1 0 0 1 56 344 Tm (  booking, technician repair management, and garage administration.) Tj ET
-BT /F1 9.3 Tf 0.20 0.24 0.30 rg 1 0 0 1 56 331.5 Tm (- Key Features: Vehicle Service Booking, Automated Service Bay Allocation, Collision-Free) Tj ET
-BT /F1 9.3 Tf 0.20 0.24 0.30 rg 1 0 0 1 56 319 Tm (  Slot Reservation, Vehicle Maintenance History, Technician Workbench, Admin Dashboard,) Tj ET
-BT /F1 9.3 Tf 0.20 0.24 0.30 rg 1 0 0 1 56 306.5 Tm (  Dynamic Invoice Generation, JWT-Based Authentication, Microservices Architecture.) Tj ET
-BT /F1 9.3 Tf 0.20 0.24 0.30 rg 1 0 0 1 56 294 Tm (- Technologies: Java, Spring Boot, Microservices, Eureka Server, API Gateway, JWT) Tj ET
-BT /F1 9.3 Tf 0.20 0.24 0.30 rg 1 0 0 1 56 281.5 Tm (  Authentication, REST APIs, SQL Databases.) Tj ET
-BT /F2 10 Tf 0.08 0.10 0.16 rg 1 0 0 1 48 265 Tm (2. Course Enrollment and Scheduling Platform) Tj ET
-BT /F1 9 Tf 0.35 0.40 0.48 rg 1 0 0 1 56 252 Tm (Academic Team Project \(Swamy Pyla, Pavan, Akshith\)) Tj ET
-BT /F1 9.3 Tf 0.20 0.24 0.30 rg 1 0 0 1 56 239 Tm (- Centralized academic platform designed to simplify student course enrollment, manage) Tj ET
-BT /F1 9.3 Tf 0.20 0.24 0.30 rg 1 0 0 1 56 226.5 Tm (  course registration, and organize academic schedules efficiently.) Tj ET
-BT /F1 9.3 Tf 0.20 0.24 0.30 rg 1 0 0 1 56 214 Tm (- Technologies: [Editable Placeholder - add verified project stack when finalized].) Tj ET
+BT /F1 9.3 Tf 0.20 0.24 0.30 rg 1 0 0 1 56 356.5 Tm (- Microservices-based platform to manage vehicle service bookings, maintenance history,) Tj ET
+BT /F1 9.3 Tf 0.20 0.24 0.30 rg 1 0 0 1 56 344 Tm (  and dynamic invoices with collision-free bay allocation and real-time service tracking.) Tj ET
+BT /F1 9.3 Tf 0.20 0.24 0.30 rg 1 0 0 1 56 331.5 Tm (- Key Features: Service Bookings, Maintenance History, Dynamic Invoices, Bay Allocation,) Tj ET
+BT /F1 9.3 Tf 0.20 0.24 0.30 rg 1 0 0 1 56 319 Tm (  Role-Based Access, Admin Dashboard, Technician Workbench, JWT Authentication.) Tj ET
+BT /F1 9.3 Tf 0.20 0.24 0.30 rg 1 0 0 1 56 306.5 Tm (- Technologies: Java, Spring Boot, MySQL, React, Eureka, Docker, PostgreSQL.) Tj ET
 endstream
 endobj
 xref
@@ -74,5 +67,5 @@ xref
 trailer
 << /Size 7 /Root 1 0 R >>
 startxref
-5112
+4243
 %%EOF

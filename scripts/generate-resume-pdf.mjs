@@ -96,33 +96,21 @@ bullet('Database: SQL, DBMS');
 bullet('Development Tools: Git, GitHub, Jupyter Notebook, Swagger, Overleaf');
 bullet('Areas of Interest: Artificial Intelligence, Machine Learning, Generative AI');
 
-// Academic Projects
-sectionHeader('ACADEMIC PROJECTS');
+// Academic Project
+sectionHeader('ACADEMIC PROJECT');
 
-textLine('1. PrecisionAuto Care - Vehicle Service and Garage Management System', left, y, 'F2', 10, '0.08 0.10 0.16');
+textLine('PrecisionAuto Care - Vehicle Service and Garage Management System', left, y, 'F2', 10, '0.08 0.10 0.16');
 y -= 13;
 textLine('Role: Admin Portal Development  |  Live: https://precisionauto-care.vercel.app/', left + 8, y, 'F2', 9, '0.22 0.36 0.72');
 y -= 13;
 bullet(
-  'Automotive Fleet Maintenance and Service Operations Platform enabling customer service booking, technician repair management, and garage administration.'
+  'Microservices-based platform to manage vehicle service bookings, maintenance history, and dynamic invoices with collision-free bay allocation and real-time service tracking.'
 );
 bullet(
-  'Key Features: Vehicle Service Booking, Automated Service Bay Allocation, Collision-Free Slot Reservation, Vehicle Maintenance History, Technician Workbench, Admin Dashboard, Dynamic Invoice Generation, JWT-Based Authentication, Microservices Architecture.'
+  'Key Features: Service Bookings, Maintenance History, Dynamic Invoices, Bay Allocation, Role-Based Access, Admin Dashboard, Technician Workbench, JWT Authentication.'
 );
 bullet(
-  'Technologies: Java, Spring Boot, Microservices, Eureka Server, API Gateway, JWT Authentication, REST APIs, SQL Databases.'
-);
-
-y -= 4;
-textLine('2. Course Enrollment and Scheduling Platform', left, y, 'F2', 10, '0.08 0.10 0.16');
-y -= 13;
-textLine('Academic Team Project (Swamy Pyla, Pavan, Akshith)', left + 8, y, 'F1', 9, '0.35 0.40 0.48');
-y -= 13;
-bullet(
-  'Centralized academic platform designed to simplify student course enrollment, manage course registration, and organize academic schedules efficiently.'
-);
-bullet(
-  'Technologies: [Editable Placeholder - add verified project stack when finalized].'
+  'Technologies: Java, Spring Boot, MySQL, React, Eureka, Docker, PostgreSQL.'
 );
 
 // Note: No work experience section (Fresher)

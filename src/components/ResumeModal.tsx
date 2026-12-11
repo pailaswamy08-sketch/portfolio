@@ -241,10 +241,10 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
                   </div>
                 </div>
 
-                {/* Academic Projects */}
+                {/* Academic Project */}
                 <div className="mt-5">
                   <h5 className="font-display border-b border-slate-200 pb-1 text-xs font-bold tracking-wider text-slate-900 uppercase">
-                    Academic Projects
+                    Academic Project
                   </h5>
 
                   <div className="mt-2.5 space-y-4">
@@ -259,16 +259,14 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
                         </span>
                       </div>
                       <p className="mt-1 text-xs leading-relaxed text-slate-700">
-                        Automotive Fleet Maintenance and Service Operations
-                        Platform designed to simplify vehicle servicing, automated
-                        bay allocation, collision-free slot reservation,
-                        maintenance history tracking, technician workbench, and
-                        dynamic invoicing.
+                        Microservices-based platform to manage vehicle service
+                        bookings, maintenance history, collision-free bay
+                        allocation, technician workbench, and dynamic invoices
+                        using Spring Boot and Eureka.
                       </p>
                       <p className="mt-1 text-xs text-slate-600">
                         <strong className="text-slate-800">Tech:</strong> Java,
-                        Spring Boot, Microservices, Eureka Server, API Gateway,
-                        JWT Authentication, REST APIs, SQL Databases |{' '}
+                        Spring Boot, MySQL, React, Eureka, Docker, PostgreSQL |{' '}
                         <a
                           href="https://precisionauto-care.vercel.app/"
                           target="_blank"
@@ -277,22 +275,6 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
                         >
                           Live Demo
                         </a>
-                      </p>
-                    </div>
-
-                    <div>
-                      <div className="flex flex-wrap items-baseline justify-between gap-2">
-                        <p className="text-sm font-bold text-slate-900">
-                          Course Enrollment and Scheduling Platform
-                        </p>
-                        <span className="text-xs font-medium text-slate-600">
-                          Team: Swamy Pyla, Pavan, Akshith
-                        </span>
-                      </div>
-                      <p className="mt-1 text-xs leading-relaxed text-slate-700">
-                        Centralized academic platform designed to simplify student
-                        course enrollment, manage course registration, and
-                        organize academic schedules efficiently.
                       </p>
                     </div>
                   </div>

@@ -245,38 +245,37 @@ export const PORTFOLIO_DATA = {
   projects: {
     heading: 'My Projects',
     subheading:
-      'Academic software engineering projects built to apply backend architecture, database concepts, and collaborative development.',
+      'Academic software engineering project built to apply microservices architecture, database concepts, and modern web engineering.',
     items: [
       {
         id: 'precisionauto-care',
         shortTitle: 'PrecisionAuto Care',
         fullTitle:
-          'PRECISIONAUTO CARE – VEHICLE SERVICE AND GARAGE MANAGEMENT SYSTEM',
-        academicLabel: 'Academic Project',
+          'PrecisionAuto Care – Vehicle Service & Garage Management System',
+        academicLabel: '100% Operational',
         description:
-          'PrecisionAuto Care is an Automotive Fleet Maintenance and Service Operations Platform designed to simplify vehicle servicing and garage management. It helps customers book services, technicians manage repair operations, and administrators manage garage activities.',
+          'A microservices-based platform to manage vehicle service bookings, maintenance history, and dynamic invoices. It ensures collision-free bay allocation and real-time service tracking using Spring Boot and Eureka.',
         highlightsTitle: 'Key Features',
         highlights: [
-          'Vehicle Service Booking',
-          'Automated Service Bay Allocation',
-          'Collision-Free Slot Reservation',
-          'Vehicle Maintenance History',
-          'Technician Workbench',
+          'Service Bookings',
+          'Maintenance History',
+          'Dynamic Invoices',
+          'Bay Allocation',
+          'Role-Based Access',
           'Admin Dashboard',
-          'Dynamic Invoice Generation',
+          'Collision-Free Slot Reservation',
+          'Technician Workbench',
           'JWT-Based Authentication',
-          'Microservices Architecture',
         ],
         role: 'Admin Portal Development',
         technologies: [
           'Java',
           'Spring Boot',
-          'Microservices',
-          'Eureka Server',
-          'API Gateway',
-          'JWT Authentication',
-          'REST APIs',
-          'SQL Databases',
+          'MySQL',
+          'React',
+          'Eureka',
+          'Docker',
+          'PostgreSQL',
         ],
         image: '/images/precisionauto-preview.svg',
         imageAlt:
@@ -289,53 +288,13 @@ export const PORTFOLIO_DATA = {
           editLocationHint: 'projects.items[0].liveDemo in src/data/portfolio.ts',
         },
         githubRepo: {
-          label: 'GitHub Repository',
+          label: 'GitHub Repo',
           url: '',
           isPlaceholder: true,
           placeholderDisplay:
             'Add PrecisionAuto Care GitHub Repository URL (Editable Placeholder)',
           editLocationHint:
             'projects.items[0].githubRepo.url in src/data/portfolio.ts',
-        },
-      },
-      {
-        id: 'course-enrollment-platform',
-        shortTitle: 'Course Enrollment Platform',
-        fullTitle: 'COURSE ENROLLMENT AND SCHEDULING PLATFORM',
-        academicLabel: 'Academic Project',
-        description:
-          'A centralized academic platform designed to simplify student course enrollment and academic scheduling. The system aims to help students manage course registrations and organize their academic schedules efficiently.',
-        highlightsTitle: 'Key Objectives',
-        highlights: [
-          'Simplify course enrollment',
-          'Organize academic schedules',
-          'Manage student course registration',
-          'Provide a centralized platform for course-related activities',
-        ],
-        teamMembers: ['Swamy Pyla', 'Pavan', 'Akshith'],
-        technologies: [],
-        technologiesPlaceholder:
-          'Verified technologies placeholder — update in src/data/portfolio.ts once finalized',
-        image: '/images/course-platform-preview.svg',
-        imageAlt:
-          'Course Enrollment and Scheduling Platform interface preview placeholder',
-        liveDemo: {
-          label: 'Live Demo',
-          url: '',
-          isPlaceholder: true,
-          placeholderDisplay:
-            'Add Course Platform Live Demo URL (Editable Placeholder)',
-          editLocationHint:
-            'projects.items[1].liveDemo.url in src/data/portfolio.ts',
-        },
-        githubRepo: {
-          label: 'GitHub Repository',
-          url: '',
-          isPlaceholder: true,
-          placeholderDisplay:
-            'Add Course Platform GitHub Repository URL (Editable Placeholder)',
-          editLocationHint:
-            'projects.items[1].githubRepo.url in src/data/portfolio.ts',
         },
       },
     ] satisfies ProjectItem[],
