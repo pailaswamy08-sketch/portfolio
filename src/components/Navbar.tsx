@@ -65,7 +65,7 @@ export function Navbar({ activeSection }: NavbarProps) {
         {/* Desktop Nav */}
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-1 rounded-full border border-slate-800/80 bg-slate-900/60 p-1 md:flex"
+          className="hidden items-center gap-0.5 rounded-full border border-slate-800/80 bg-slate-900/60 p-1 lg:flex"
         >
           {PORTFOLIO_DATA.navItems.map((item) => {
             const isActive = activeSection === item.id;
@@ -74,7 +74,7 @@ export function Navbar({ activeSection }: NavbarProps) {
                 key={item.id}
                 href={`#${item.id}`}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors lg:text-sm ${
+                className={`relative whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium transition-colors xl:text-sm ${
                   isActive
                     ? 'text-white'
                     : 'text-slate-400 hover:text-slate-100'
@@ -94,10 +94,10 @@ export function Navbar({ activeSection }: NavbarProps) {
         </nav>
 
         {/* Desktop quick CTA */}
-        <div className="hidden md:block">
+        <div className="hidden lg:block">
           <a
             href="#contact"
-            className="inline-flex items-center gap-2 rounded-xl border border-violet-400/30 bg-violet-500/10 px-4 py-2 text-xs font-semibold text-violet-200 transition hover:border-violet-400/60 hover:bg-violet-500/20 hover:text-white lg:text-sm"
+            className="inline-flex whitespace-nowrap items-center gap-2 rounded-xl border border-violet-400/30 bg-violet-500/10 px-4 py-2 text-xs font-semibold text-violet-200 transition hover:border-violet-400/60 hover:bg-violet-500/20 hover:text-white xl:text-sm"
           >
             Let&apos;s Connect
           </a>
@@ -110,7 +110,7 @@ export function Navbar({ activeSection }: NavbarProps) {
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation"
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="inline-flex items-center justify-center rounded-xl border border-slate-800 bg-slate-900/70 p-2 text-slate-300 transition hover:border-slate-700 hover:text-white md:hidden"
+          className="inline-flex items-center justify-center rounded-xl border border-slate-800 bg-slate-900/70 p-2 text-slate-300 transition hover:border-slate-700 hover:text-white lg:hidden"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -126,7 +126,7 @@ export function Navbar({ activeSection }: NavbarProps) {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.22 }}
-            className="overflow-hidden border-t border-slate-800/80 bg-[#070a14]/95 backdrop-blur-xl md:hidden"
+            className="overflow-hidden border-t border-slate-800/80 bg-[#070a14]/95 backdrop-blur-xl lg:hidden"
           >
             <div className="flex flex-col gap-1 px-4 py-4">
               {PORTFOLIO_DATA.navItems.map((item) => {

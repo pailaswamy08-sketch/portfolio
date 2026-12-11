@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { About } from './components/About';
 import { AmbientBackground } from './components/AmbientBackground';
+import { Certifications } from './components/Certifications';
 import { Contact } from './components/Contact';
-import { Education } from './components/Education';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
@@ -69,8 +69,8 @@ export function App() {
         <Hero onPlaceholderClick={setPlaceholderItem} />
         <About />
         <Skills />
+        <Certifications />
         <Projects onPlaceholderClick={setPlaceholderItem} />
-        <Education />
         <Resume onOpenPreview={() => setResumePreviewOpen(true)} />
         <Contact onPlaceholderClick={setPlaceholderItem} />
       </main>

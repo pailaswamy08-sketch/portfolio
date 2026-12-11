@@ -20,6 +20,19 @@ export interface SkillCategory {
   items: SkillItem[];
 }
 
+export interface CertificateItem {
+  id: string;
+  title: string;
+  issuer: string;
+  issuerLabel?: string;
+  category: 'Cloud Computing' | 'Internship';
+  issueDate?: string;
+  skills: readonly string[];
+  previewImage: string;
+  pdfUrl: string;
+  pdfFileName: string;
+}
+
 export interface ProjectItem {
   id: string;
   shortTitle: string;
@@ -98,8 +111,8 @@ export const PORTFOLIO_DATA = {
     { id: 'home', label: 'Home' },
     { id: 'about', label: 'About' },
     { id: 'skills', label: 'Skills' },
+    { id: 'certifications', label: 'Certifications & Internships' },
     { id: 'projects', label: 'Projects' },
-    { id: 'education', label: 'Education' },
     { id: 'resume', label: 'Resume' },
     { id: 'contact', label: 'Contact' },
   ],
@@ -300,25 +313,65 @@ export const PORTFOLIO_DATA = {
     ] satisfies ProjectItem[],
   },
 
-  education: {
-    heading: 'Education',
-    subheading: 'Academic foundation in Computer Science and Engineering.',
-    entries: [
-      {
-        degree: 'B.Tech – Computer Science and Engineering',
-        institution: 'KL University',
-        location: 'Andhra Pradesh, India',
-        status: 'Currently Pursuing – 3rd Year',
-        timelineLabel: 'Year 1 → Year 3 (Present) → Graduation',
-        focusAreas: [
-          'Data Structures & Algorithms',
-          'Object-Oriented Programming (Python)',
-          'Database Management Systems (SQL)',
-          'Backend APIs & Microservices',
-          'Artificial Intelligence, Machine Learning & Generative AI',
-        ],
-      },
+  certifications: {
+    heading: 'CERTIFICATIONS & ACHIEVEMENTS',
+    subtitle:
+      'Recognizing my continuous learning, technical certifications and professional internship experience.',
+    stats: [
+      { value: 2, label: 'Course Certifications' },
+      { value: 1, label: 'Internship' },
+      { value: 3, label: 'Total Certificates' },
     ],
+    courseCategories: ['All', 'Cloud Computing'] as const,
+    courses: [
+      {
+        id: 'aws-cloud-practitioner',
+        title: 'AWS Certified Cloud Practitioner',
+        issuer: 'Amazon Web Services (AWS)',
+        issuerLabel: 'Issued by',
+        category: 'Cloud Computing',
+        issueDate: 'August 29, 2026',
+        skills: [
+          'Cloud Computing Fundamentals',
+          'AWS Core Services',
+          'Cloud Security',
+          'AWS Pricing & Billing',
+        ],
+        previewImage: '/certificates/previews/aws-cloud-practitioner.png',
+        pdfUrl: '/certificates/aws-cloud-practitioner.pdf',
+        pdfFileName: 'aws-cloud-practitioner.pdf',
+      },
+      {
+        id: 'aws-solutions-architect-associate',
+        title: 'AWS Certified Solutions Architect – Associate',
+        issuer: 'Amazon Web Services (AWS)',
+        issuerLabel: 'Issued by',
+        category: 'Cloud Computing',
+        issueDate: 'September 4, 2026',
+        skills: [
+          'AWS Architecture',
+          'EC2 & S3',
+          'VPC & Networking',
+          'High Availability',
+          'Cloud Security',
+        ],
+        previewImage:
+          '/certificates/previews/aws-solutions-architect-associate.png',
+        pdfUrl: '/certificates/aws-solutions-architect-associate.pdf',
+        pdfFileName: 'aws-solutions-architect-associate.pdf',
+      },
+    ] satisfies CertificateItem[],
+    internship: {
+      id: 'data-science-master-internship',
+      title: 'Data Science Master Virtual Internship',
+      issuer: 'SIEMENS',
+      issuerLabel: 'Supported by',
+      category: 'Internship',
+      skills: ['Python Programming', 'Data Analysis', 'Data Cleaning'],
+      previewImage: '/certificates/previews/data-science-master-internship.png',
+      pdfUrl: '/certificates/data-science-master-internship.pdf',
+      pdfFileName: 'data-science-master-internship.pdf',
+    } satisfies CertificateItem,
   },
 
   resume: {
