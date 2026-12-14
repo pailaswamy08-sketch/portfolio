@@ -16,7 +16,7 @@ import {
   Wrench,
   X,
 } from 'lucide-react';
-import { useEffect, useState, type CSSProperties, type ComponentType } from 'react';
+import { useRef, useState, type CSSProperties, type ComponentType } from 'react';
 import {
   SiDocker,
   SiMysql,
@@ -30,6 +30,7 @@ import {
   type PlaceholderLink,
   type ProjectItem,
 } from '../data/portfolio';
+import { useDialogAccessibility } from '../hooks/useDialogAccessibility';
 import { GitHubIcon } from './BrandIcons';
 import { Reveal } from './MotionPrimitives';
 import { SmartLink } from './SmartLink';
@@ -143,16 +144,8 @@ function ProjectDetailsModal({
   onClose: () => void;
   onPlaceholderClick: (link: PlaceholderLink) => void;
 }) {
-  useEffect(() => {
-    if (!project) return;
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        onClose();
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [project, onClose]);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+  useDialogAccessibility(Boolean(project), onClose, dialogRef);
 
   return (
     <AnimatePresence>
@@ -168,18 +161,20 @@ function ProjectDetailsModal({
           onClick={onClose}
         >
           <motion.div
+            ref={dialogRef}
+            tabIndex={-1}
             initial={{ opacity: 0, scale: 0.96, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.2 }}
             onClick={(e) => e.stopPropagation()}
-            className="glass-card relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border-violet-500/40 p-6 text-slate-100 sm:p-8"
+            className="glass-card relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border-violet-500/40 p-6 text-slate-100 focus:outline-none sm:p-8"
           >
             <button
               type="button"
               onClick={onClose}
               aria-label="Close project details"
-              className="absolute top-4 right-4 rounded-xl p-2 text-slate-400 transition hover:bg-white/10 hover:text-white"
+              className="absolute top-3.5 right-3.5 flex h-11 w-11 items-center justify-center rounded-xl text-slate-400 transition hover:bg-white/10 hover:text-white"
             >
               <X className="h-4 w-4" />
             </button>
@@ -393,7 +388,7 @@ export function Projects({ onPlaceholderClick }: ProjectsProps) {
                   <SmartLink
                     link={project.liveDemo}
                     onPlaceholderClick={onPlaceholderClick}
-                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-violet-600/25 transition hover:-translate-y-0.5 hover:brightness-110"
+                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-violet-600/25 transition hover:-translate-y-0.5 hover:brightness-110"
                   >
                     <ExternalLink className="h-4 w-4" />
                     <span>Live Demo</span>
@@ -402,7 +397,7 @@ export function Projects({ onPlaceholderClick }: ProjectsProps) {
                   <SmartLink
                     link={project.githubRepo}
                     onPlaceholderClick={onPlaceholderClick}
-                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700/80 bg-slate-900/80 px-5 py-2.5 text-sm font-semibold text-slate-200 transition hover:-translate-y-0.5 hover:border-violet-400/50 hover:text-white"
+                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-slate-700/80 bg-slate-900/80 px-5 py-2.5 text-sm font-semibold text-slate-200 transition hover:-translate-y-0.5 hover:border-violet-400/50 hover:text-white"
                   >
                     <GitHubIcon className="h-4 w-4" />
                     <span>GitHub Repo</span>
@@ -411,7 +406,7 @@ export function Projects({ onPlaceholderClick }: ProjectsProps) {
                   <button
                     type="button"
                     onClick={() => setSelectedProject(project)}
-                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700/80 bg-slate-950/70 px-5 py-2.5 text-sm font-semibold text-slate-200 transition hover:-translate-y-0.5 hover:border-blue-400/50 hover:text-white"
+                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-slate-700/80 bg-slate-950/70 px-5 py-2.5 text-sm font-semibold text-slate-200 transition hover:-translate-y-0.5 hover:border-blue-400/50 hover:text-white"
                   >
                     <span>View Details</span>
                     <ArrowRight className="h-4 w-4" />

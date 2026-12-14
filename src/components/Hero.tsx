@@ -123,7 +123,7 @@ export function Hero({ onPlaceholderClick }: HeroProps) {
           {/* Status badge */}
           <div className="mb-6 inline-flex flex-wrap items-center gap-2 rounded-full border border-violet-400/25 bg-violet-500/10 px-4 py-1.5 text-xs font-medium text-violet-200 backdrop-blur-md">
             <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75 motion-reduce:animate-none" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
             </span>
             <span>
@@ -169,7 +169,7 @@ export function Hero({ onPlaceholderClick }: HeroProps) {
             })}
           </div>
 
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-300/90 sm:text-lg">
+          <p className="mt-5 max-w-[62ch] text-base leading-relaxed text-slate-300 sm:text-lg">
             <HighlightedText
               text={PORTFOLIO_DATA.personal.heroIntroduction}
               rules={HERO_TEXT_HIGHLIGHTS}
@@ -180,7 +180,7 @@ export function Hero({ onPlaceholderClick }: HeroProps) {
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <a
               href="#projects"
-              className="group inline-flex items-center gap-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-blue-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-violet-600/25 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-blue-600/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
+              className="group inline-flex min-h-[44px] items-center gap-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-violet-600/25 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-blue-600/30"
             >
               <span>View My Projects</span>
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -189,7 +189,7 @@ export function Hero({ onPlaceholderClick }: HeroProps) {
             <a
               href={PORTFOLIO_DATA.resume.pdfUrl}
               download={PORTFOLIO_DATA.resume.pdfFileName}
-              className="group inline-flex items-center gap-2.5 rounded-xl border border-slate-700/80 bg-slate-900/70 px-6 py-3.5 text-sm font-semibold text-slate-100 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-violet-400/50 hover:bg-slate-800/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+              className="group inline-flex min-h-[44px] items-center gap-2.5 rounded-xl border border-slate-700/80 bg-slate-900/70 px-6 py-3 text-sm font-semibold text-slate-100 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-violet-400/50 hover:bg-slate-800/80"
             >
               <Download className="h-4 w-4 text-blue-400 transition-transform group-hover:translate-y-0.5" />
               <span>Download Resume</span>
@@ -206,7 +206,7 @@ export function Hero({ onPlaceholderClick }: HeroProps) {
               link={PORTFOLIO_DATA.socials.github}
               onPlaceholderClick={onPlaceholderClick}
               ariaLabel="GitHub Profile"
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/60 px-3.5 py-2 text-xs font-medium text-slate-200 transition hover:border-violet-400/50 hover:bg-slate-800/80 hover:text-white"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/60 px-4 py-2 text-xs font-medium text-slate-200 transition hover:border-violet-400/50 hover:bg-slate-800/80 hover:text-white"
             >
               <GitHubIcon className="h-4 w-4 text-violet-300" />
               <span>GitHub</span>
@@ -220,7 +220,7 @@ export function Hero({ onPlaceholderClick }: HeroProps) {
                   ? 'LinkedIn Profile Placeholder'
                   : 'LinkedIn Profile'
               }
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/60 px-3.5 py-2 text-xs font-medium text-slate-200 transition hover:border-blue-400/50 hover:bg-slate-800/80 hover:text-white"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/60 px-4 py-2 text-xs font-medium text-slate-200 transition hover:border-blue-400/50 hover:bg-slate-800/80 hover:text-white"
             >
               <LinkedInIcon className="h-4 w-4 text-blue-400" />
               <span>LinkedIn</span>
@@ -237,9 +237,9 @@ export function Hero({ onPlaceholderClick }: HeroProps) {
               ariaLabel={
                 PORTFOLIO_DATA.socials.email.isPlaceholder
                   ? 'Email Placeholder'
-                  : 'Send Email'
+                  : 'Email via Gmail'
               }
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/60 px-3.5 py-2 text-xs font-medium text-slate-200 transition hover:border-cyan-400/50 hover:bg-slate-800/80 hover:text-white"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/60 px-4 py-2 text-xs font-medium text-slate-200 transition hover:border-cyan-400/50 hover:bg-slate-800/80 hover:text-white"
             >
               <Mail className="h-4 w-4 text-cyan-300" />
               <span>Email</span>

@@ -68,7 +68,7 @@ function AnimatedStatCounter({
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-violet-400/60 to-transparent"
       />
-      <p className="text-gradient-accent font-mono text-3xl font-extrabold tracking-tight sm:text-4xl">
+      <p className="text-gradient-accent tabular-nums font-mono text-3xl font-extrabold tracking-tight sm:text-4xl">
         {formatted}
       </p>
       <p className="mt-1.5 text-xs font-medium tracking-wide text-slate-300 sm:text-sm">
@@ -187,7 +187,7 @@ function CertificateCard({
           <button
             type="button"
             onClick={() => onView(certificate)}
-            className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-blue-600 px-4 py-2.5 text-xs font-semibold text-white shadow-lg shadow-violet-600/20 transition hover:-translate-y-0.5 hover:brightness-110 sm:text-sm"
+            className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-blue-600 px-4 py-2.5 text-xs font-semibold text-white shadow-lg shadow-violet-600/20 transition hover:-translate-y-0.5 hover:brightness-110 sm:text-sm"
           >
             <Eye className="h-4 w-4" />
             <span>View Certificate</span>
@@ -196,7 +196,7 @@ function CertificateCard({
           <a
             href={certificate.pdfUrl}
             download={certificate.pdfFileName}
-            className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-slate-700/80 bg-slate-900/80 px-4 py-2.5 text-xs font-semibold text-slate-200 transition hover:-translate-y-0.5 hover:border-blue-400/50 hover:text-white sm:text-sm"
+            className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl border border-slate-700/80 bg-slate-900/80 px-4 py-2.5 text-xs font-semibold text-slate-200 transition hover:-translate-y-0.5 hover:border-blue-400/50 hover:text-white sm:text-sm"
           >
             <Download className="h-4 w-4 text-blue-400" />
             <span>Download Certificate</span>
@@ -275,7 +275,7 @@ export function Certifications() {
 
           {/* Category Filters */}
           <div
-            role="tablist"
+            role="group"
             aria-label="Filter course certifications"
             className="inline-flex items-center gap-1 rounded-full border border-slate-800 bg-slate-900/75 p-1"
           >
@@ -285,10 +285,9 @@ export function Certifications() {
                 <button
                   key={category}
                   type="button"
-                  role="tab"
-                  aria-selected={isActive}
+                  aria-pressed={isActive}
                   onClick={() => setActiveFilter(category)}
-                  className={`relative rounded-full px-4 py-1.5 text-xs font-semibold transition-colors sm:text-sm ${
+                  className={`relative min-h-[40px] rounded-full px-4 py-1.5 text-xs font-semibold transition-colors sm:text-sm ${
                     isActive
                       ? 'text-white'
                       : 'text-slate-400 hover:text-slate-100'

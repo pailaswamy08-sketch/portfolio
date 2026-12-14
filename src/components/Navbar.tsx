@@ -110,7 +110,7 @@ export function Navbar({ activeSection }: NavbarProps) {
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation"
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="inline-flex items-center justify-center rounded-xl border border-slate-800 bg-slate-900/70 p-2 text-slate-300 transition hover:border-slate-700 hover:text-white lg:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-800 bg-slate-900/70 text-slate-300 transition hover:border-slate-700 hover:text-white lg:hidden"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -136,7 +136,7 @@ export function Navbar({ activeSection }: NavbarProps) {
                     key={item.id}
                     href={`#${item.id}`}
                     onClick={handleLinkClick}
-                    className={`rounded-xl px-4 py-2.5 text-sm font-medium transition ${
+                    className={`flex min-h-[44px] items-center rounded-xl px-4 py-2.5 text-sm font-medium transition ${
                       isActive
                         ? 'border border-violet-500/30 bg-gradient-to-r from-violet-600/20 to-blue-600/20 text-white'
                         : 'text-slate-300 hover:bg-white/5 hover:text-white'

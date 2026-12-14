@@ -39,20 +39,50 @@ const INITIAL_VALUES: FormValues = {
   message: '',
 };
 
+const FIELD_ORDER: (keyof FormValues)[] = [
+  'name',
+  'email',
+  'subject',
+  'message',
+];
+
+const FIELD_IDS: Record<keyof FormValues, string> = {
+  name: 'contact-name',
+  email: 'contact-email',
+  subject: 'contact-subject',
+  message: 'contact-message',
+};
+
+function validateField(
+  field: keyof FormValues,
+  value: string
+): string | undefined {
+  const trimmed = value.trim();
+  switch (field) {
+    case 'name':
+      return trimmed.length < 2
+        ? 'Please enter your name (at least 2 characters).'
+        : undefined;
+    case 'email':
+      return !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)
+        ? 'Please enter a valid email address.'
+        : undefined;
+    case 'subject':
+      return trimmed.length < 3
+        ? 'Please provide a brief subject (at least 3 characters).'
+        : undefined;
+    case 'message':
+      return trimmed.length < 10
+        ? 'Please enter a message of at least 10 characters.'
+        : undefined;
+  }
+}
+
 function validateForm(values: FormValues): FormErrors {
   const errors: FormErrors = {};
-  if (values.name.trim().length < 2) {
-    errors.name = 'Please enter your name (at least 2 characters).';
-  }
-  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!emailPattern.test(values.email.trim())) {
-    errors.email = 'Please enter a valid email address.';
-  }
-  if (values.subject.trim().length < 3) {
-    errors.subject = 'Please provide a brief subject (at least 3 characters).';
-  }
-  if (values.message.trim().length < 10) {
-    errors.message = 'Please enter a message of at least 10 characters.';
+  for (const field of FIELD_ORDER) {
+    const error = validateField(field, values[field]);
+    if (error) errors[field] = error;
   }
   return errors;
 }
@@ -65,12 +95,21 @@ export function Contact({ onPlaceholderClick }: ContactProps) {
 
   const handleFieldChange = (field: keyof FormValues, nextValue: string) => {
     setValues((prev) => ({ ...prev, [field]: nextValue }));
+    // Re-check immediately once a field has shown an error so error clears as soon as fixed
     if (errors[field]) {
-      setErrors((prev) => ({ ...prev, [field]: undefined }));
+      const updatedError = validateField(field, nextValue);
+      setErrors((prev) => ({ ...prev, [field]: updatedError }));
     }
     if (submitState.status !== 'idle') {
       setSubmitState({ status: 'idle' });
     }
+  };
+
+  const handleFieldBlur = (field: keyof FormValues) => {
+    const current = values[field];
+    if (!current.trim()) return;
+    const error = validateField(field, current);
+    setErrors((prev) => ({ ...prev, [field]: error }));
   };
 
   const handleCopyMessage = async () => {
@@ -89,6 +128,10 @@ export function Contact({ onPlaceholderClick }: ContactProps) {
     const validationErrors = validateForm(values);
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
+      const firstInvalid = FIELD_ORDER.find((f) => validationErrors[f]);
+      if (firstInvalid) {
+        document.getElementById(FIELD_IDS[firstInvalid])?.focus();
+      }
       return;
     }
 
@@ -97,7 +140,7 @@ export function Contact({ onPlaceholderClick }: ContactProps) {
       setSubmitState({
         status: 'not_configured',
         message:
-          'Your message passed validation, but no live backend or email service endpoint is configured yet (contact.formEndpoint in src/data/portfolio.ts is empty). Rather than pretending it was sent, you can copy your formatted message below or reach out via GitHub.',
+          'Your message passed validation, but no live backend or email service endpoint is configured yet (contact.formEndpoint in src/data/portfolio.ts is empty). Rather than pretending it was sent, you can send it via Gmail or copy the formatted message below.',
       });
       return;
     }
@@ -149,7 +192,7 @@ export function Contact({ onPlaceholderClick }: ContactProps) {
             <h3 className="font-display text-lg font-bold text-white">
               Contact Channels
             </h3>
-            <p className="mt-1.5 text-sm text-slate-400">
+            <p className="mt-1.5 text-sm leading-relaxed text-slate-400">
               Open to fresher Software Developer / Python Developer placement
               opportunities and academic collaborations.
             </p>
@@ -159,7 +202,7 @@ export function Contact({ onPlaceholderClick }: ContactProps) {
               <SmartLink
                 link={PORTFOLIO_DATA.socials.email}
                 onPlaceholderClick={onPlaceholderClick}
-                className="flex w-full items-center gap-3.5 rounded-2xl border border-slate-800/90 bg-slate-950/65 p-4 text-left transition hover:border-cyan-400/40 hover:bg-slate-900/75"
+                className="flex min-h-[56px] w-full items-center gap-3.5 rounded-2xl border border-slate-800/90 bg-slate-950/65 p-4 text-left transition hover:border-cyan-400/45 hover:bg-slate-900/75"
               >
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyan-400/25 bg-cyan-500/10 text-cyan-300">
                   <Mail className="h-5 w-5" />
@@ -172,11 +215,11 @@ export function Contact({ onPlaceholderClick }: ContactProps) {
                 </div>
               </SmartLink>
 
-              {/* LinkedIn Placeholder */}
+              {/* LinkedIn */}
               <SmartLink
                 link={PORTFOLIO_DATA.socials.linkedin}
                 onPlaceholderClick={onPlaceholderClick}
-                className="flex w-full items-center gap-3.5 rounded-2xl border border-slate-800/90 bg-slate-950/65 p-4 text-left transition hover:border-blue-400/40 hover:bg-slate-900/75"
+                className="flex min-h-[56px] w-full items-center gap-3.5 rounded-2xl border border-slate-800/90 bg-slate-950/65 p-4 text-left transition hover:border-blue-400/45 hover:bg-slate-900/75"
               >
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-blue-400/25 bg-blue-500/10 text-blue-300">
                   <LinkedInIcon className="h-5 w-5" />
@@ -189,11 +232,11 @@ export function Contact({ onPlaceholderClick }: ContactProps) {
                 </div>
               </SmartLink>
 
-              {/* GitHub (Verified URL) */}
+              {/* GitHub */}
               <SmartLink
                 link={PORTFOLIO_DATA.socials.github}
                 onPlaceholderClick={onPlaceholderClick}
-                className="flex w-full items-center gap-3.5 rounded-2xl border border-slate-800/90 bg-slate-950/65 p-4 text-left transition hover:border-violet-400/45 hover:bg-slate-900/75"
+                className="flex min-h-[56px] w-full items-center gap-3.5 rounded-2xl border border-slate-800/90 bg-slate-950/65 p-4 text-left transition hover:border-violet-400/45 hover:bg-slate-900/75"
               >
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-violet-400/25 bg-violet-500/10 text-violet-300">
                   <GitHubIcon className="h-5 w-5" />
@@ -228,20 +271,27 @@ export function Contact({ onPlaceholderClick }: ContactProps) {
                   id="contact-name"
                   name="name"
                   type="text"
+                  autoComplete="name"
                   value={values.name}
                   onChange={(e) => handleFieldChange('name', e.target.value)}
+                  onBlur={() => handleFieldBlur('name')}
                   placeholder="Your full name"
                   aria-invalid={Boolean(errors.name)}
-                  className={`w-full rounded-xl border bg-slate-950/75 px-4 py-3 text-sm text-white placeholder-slate-500 transition focus:outline-none focus:ring-2 ${
+                  aria-describedby={errors.name ? 'contact-name-error' : undefined}
+                  className={`min-h-[44px] w-full rounded-xl border bg-slate-950/75 px-4 py-2.5 text-base text-white placeholder-slate-500 transition focus:outline-none focus:ring-2 sm:text-sm ${
                     errors.name
                       ? 'border-rose-500/70 focus:ring-rose-500/40'
                       : 'border-slate-800 focus:border-violet-500/60 focus:ring-violet-500/25'
                   }`}
                 />
                 {errors.name ? (
-                  <p className="mt-1.5 flex items-center gap-1 text-xs text-rose-400">
+                  <p
+                    id="contact-name-error"
+                    role="alert"
+                    className="mt-1.5 flex items-center gap-1.5 text-xs text-rose-400"
+                  >
                     <AlertCircle className="h-3.5 w-3.5 shrink-0" />
-                    {errors.name}
+                    <span>{errors.name}</span>
                   </p>
                 ) : null}
               </div>
@@ -257,20 +307,29 @@ export function Contact({ onPlaceholderClick }: ContactProps) {
                   id="contact-email"
                   name="email"
                   type="email"
+                  autoComplete="email"
                   value={values.email}
                   onChange={(e) => handleFieldChange('email', e.target.value)}
+                  onBlur={() => handleFieldBlur('email')}
                   placeholder="you@example.com"
                   aria-invalid={Boolean(errors.email)}
-                  className={`w-full rounded-xl border bg-slate-950/75 px-4 py-3 text-sm text-white placeholder-slate-500 transition focus:outline-none focus:ring-2 ${
+                  aria-describedby={
+                    errors.email ? 'contact-email-error' : undefined
+                  }
+                  className={`min-h-[44px] w-full rounded-xl border bg-slate-950/75 px-4 py-2.5 text-base text-white placeholder-slate-500 transition focus:outline-none focus:ring-2 sm:text-sm ${
                     errors.email
                       ? 'border-rose-500/70 focus:ring-rose-500/40'
                       : 'border-slate-800 focus:border-violet-500/60 focus:ring-violet-500/25'
                   }`}
                 />
                 {errors.email ? (
-                  <p className="mt-1.5 flex items-center gap-1 text-xs text-rose-400">
+                  <p
+                    id="contact-email-error"
+                    role="alert"
+                    className="mt-1.5 flex items-center gap-1.5 text-xs text-rose-400"
+                  >
                     <AlertCircle className="h-3.5 w-3.5 shrink-0" />
-                    {errors.email}
+                    <span>{errors.email}</span>
                   </p>
                 ) : null}
               </div>
@@ -289,18 +348,26 @@ export function Contact({ onPlaceholderClick }: ContactProps) {
                 type="text"
                 value={values.subject}
                 onChange={(e) => handleFieldChange('subject', e.target.value)}
+                onBlur={() => handleFieldBlur('subject')}
                 placeholder="Placement inquiry, collaboration, or feedback"
                 aria-invalid={Boolean(errors.subject)}
-                className={`w-full rounded-xl border bg-slate-950/75 px-4 py-3 text-sm text-white placeholder-slate-500 transition focus:outline-none focus:ring-2 ${
+                aria-describedby={
+                  errors.subject ? 'contact-subject-error' : undefined
+                }
+                className={`min-h-[44px] w-full rounded-xl border bg-slate-950/75 px-4 py-2.5 text-base text-white placeholder-slate-500 transition focus:outline-none focus:ring-2 sm:text-sm ${
                   errors.subject
                     ? 'border-rose-500/70 focus:ring-rose-500/40'
                     : 'border-slate-800 focus:border-violet-500/60 focus:ring-violet-500/25'
                 }`}
               />
               {errors.subject ? (
-                <p className="mt-1.5 flex items-center gap-1 text-xs text-rose-400">
+                <p
+                  id="contact-subject-error"
+                  role="alert"
+                  className="mt-1.5 flex items-center gap-1.5 text-xs text-rose-400"
+                >
                   <AlertCircle className="h-3.5 w-3.5 shrink-0" />
-                  {errors.subject}
+                  <span>{errors.subject}</span>
                 </p>
               ) : null}
             </div>
@@ -318,18 +385,26 @@ export function Contact({ onPlaceholderClick }: ContactProps) {
                 rows={4}
                 value={values.message}
                 onChange={(e) => handleFieldChange('message', e.target.value)}
+                onBlur={() => handleFieldBlur('message')}
                 placeholder="Write your message..."
                 aria-invalid={Boolean(errors.message)}
-                className={`w-full resize-y rounded-xl border bg-slate-950/75 px-4 py-3 text-sm text-white placeholder-slate-500 transition focus:outline-none focus:ring-2 ${
+                aria-describedby={
+                  errors.message ? 'contact-message-error' : undefined
+                }
+                className={`w-full resize-y rounded-xl border bg-slate-950/75 px-4 py-3 text-base text-white placeholder-slate-500 transition focus:outline-none focus:ring-2 sm:text-sm ${
                   errors.message
                     ? 'border-rose-500/70 focus:ring-rose-500/40'
                     : 'border-slate-800 focus:border-violet-500/60 focus:ring-violet-500/25'
                 }`}
               />
               {errors.message ? (
-                <p className="mt-1.5 flex items-center gap-1 text-xs text-rose-400">
+                <p
+                  id="contact-message-error"
+                  role="alert"
+                  className="mt-1.5 flex items-center gap-1.5 text-xs text-rose-400"
+                >
                   <AlertCircle className="h-3.5 w-3.5 shrink-0" />
-                  {errors.message}
+                  <span>{errors.message}</span>
                 </p>
               ) : null}
             </div>
@@ -338,13 +413,14 @@ export function Contact({ onPlaceholderClick }: ContactProps) {
             {submitState.status === 'not_configured' ? (
               <div
                 role="status"
+                aria-live="polite"
                 className="mt-5 rounded-2xl border border-amber-400/35 bg-amber-500/10 p-4 text-xs leading-relaxed text-amber-100"
               >
                 <div className="flex items-start gap-2.5">
                   <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
                   <div className="space-y-2.5">
                     <p>{submitState.message}</p>
-                    <div className="flex flex-wrap gap-2">
+                    <div className="flex flex-wrap gap-2.5">
                       {!PORTFOLIO_DATA.socials.email.isPlaceholder ? (
                         <a
                           href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
@@ -356,7 +432,7 @@ export function Contact({ onPlaceholderClick }: ContactProps) {
                           )}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-violet-600 to-blue-600 px-3 py-1.5 font-mono text-[11px] font-semibold text-white transition hover:brightness-110"
+                          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-gradient-to-r from-violet-600 to-blue-600 px-3.5 py-2 font-mono text-[11px] font-semibold text-white transition hover:brightness-110"
                         >
                           <Send className="h-3.5 w-3.5" />
                           <span>Send via Gmail</span>
@@ -366,7 +442,7 @@ export function Contact({ onPlaceholderClick }: ContactProps) {
                       <button
                         type="button"
                         onClick={handleCopyMessage}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-amber-300/30 bg-amber-400/15 px-3 py-1.5 font-mono text-[11px] font-medium text-amber-100 transition hover:bg-amber-400/25"
+                        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-amber-300/30 bg-amber-400/15 px-3.5 py-2 font-mono text-[11px] font-medium text-amber-100 transition hover:bg-amber-400/25"
                       >
                         {copiedMessage ? (
                           <>
@@ -389,6 +465,7 @@ export function Contact({ onPlaceholderClick }: ContactProps) {
             {submitState.status === 'sent' ? (
               <div
                 role="status"
+                aria-live="polite"
                 className="mt-5 flex items-center gap-2.5 rounded-2xl border border-emerald-400/35 bg-emerald-500/10 p-4 text-xs text-emerald-200"
               >
                 <Check className="h-4 w-4 shrink-0 text-emerald-300" />
@@ -408,12 +485,12 @@ export function Contact({ onPlaceholderClick }: ContactProps) {
 
             <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
               <p className="font-mono text-[11px] text-slate-400">
-                Client-side validation active
+                Required fields marked with <span className="text-violet-400">*</span>
               </p>
               <button
                 type="submit"
                 disabled={submitState.status === 'submitting'}
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-violet-600/20 transition hover:-translate-y-0.5 hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-violet-600/20 transition hover:-translate-y-0.5 hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <Send className="h-4 w-4" />
                 <span>
