@@ -1,0 +1,21 @@
+/* Design Tokens - UI/UX Pro Max Redesign */
+
+/* === SEMANTIC === */
+:root {
+  --color-bg: #080a0f;
+  --color-bg-elevated: #0e121a;
+  --color-surface: #111622;
+  --color-surface-hover: #161c2b;
+  --color-primary: #22c55e;
+  --color-on-primary: #052e16;
+  --color-secondary: #38bdf8;
+  --color-foreground: #f8fafc;
+  --color-text-secondary: #cbd5e1;
+  --color-muted-foreground: #94a3b8;
+  --color-border: rgba(148, 163, 184, 0.14);
+  --color-border-strong: rgba(34, 197, 94, 0.42);
+  --color-ring: #4ade80;
+  --font-heading: "Space Grotesk", "IBM Plex Sans", sans-serif;
+  --font-body: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}

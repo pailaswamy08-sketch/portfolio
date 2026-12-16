@@ -9,7 +9,7 @@ import {
 import { useState, type FormEvent } from 'react';
 import { PORTFOLIO_DATA, type PlaceholderLink } from '../data/portfolio';
 import { GitHubIcon, LinkedInIcon } from './BrandIcons';
-import { Reveal, SectionHeading } from './MotionPrimitives';
+import { SectionHeading } from './MotionPrimitives';
 import { SmartLink } from './SmartLink';
 
 interface ContactProps {
@@ -92,10 +92,10 @@ export function Contact({ onPlaceholderClick }: ContactProps) {
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitState, setSubmitState] = useState<SubmitState>({ status: 'idle' });
   const [copiedMessage, setCopiedMessage] = useState(false);
+  const [copiedEmail, setCopiedEmail] = useState(false);
 
   const handleFieldChange = (field: keyof FormValues, nextValue: string) => {
     setValues((prev) => ({ ...prev, [field]: nextValue }));
-    // Re-check immediately once a field has shown an error so error clears as soon as fixed
     if (errors[field]) {
       const updatedError = validateField(field, nextValue);
       setErrors((prev) => ({ ...prev, [field]: updatedError }));
@@ -110,6 +110,18 @@ export function Contact({ onPlaceholderClick }: ContactProps) {
     if (!current.trim()) return;
     const error = validateField(field, current);
     setErrors((prev) => ({ ...prev, [field]: error }));
+  };
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(
+        PORTFOLIO_DATA.socials.email.placeholderDisplay
+      );
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2200);
+    } catch {
+      // Clipboard API unavailable in restricted context
+    }
   };
 
   const handleCopyMessage = async () => {
@@ -140,7 +152,7 @@ export function Contact({ onPlaceholderClick }: ContactProps) {
       setSubmitState({
         status: 'not_configured',
         message:
-          'Your message passed validation, but no live backend or email service endpoint is configured yet (contact.formEndpoint in src/data/portfolio.ts is empty). Rather than pretending it was sent, you can send it via Gmail or copy the formatted message below.',
+          'No live email backend is configured yet. Send your message via Gmail or copy it below.',
       });
       return;
     }
@@ -180,53 +192,71 @@ export function Contact({ onPlaceholderClick }: ContactProps) {
       className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8"
     >
       <SectionHeading
-        eyebrow="Get In Touch"
-        title={PORTFOLIO_DATA.contact.heading}
+        title="Let's Connect"
+        accentWord="Connect"
         description={PORTFOLIO_DATA.contact.description}
       />
 
-      <div className="grid gap-8 lg:grid-cols-12">
+      <div className="grid gap-6 lg:grid-cols-12">
         {/* Direct Contact Channels */}
-        <Reveal className="space-y-4 lg:col-span-5">
-          <div className="glass-card rounded-3xl p-6 sm:p-7">
-            <h3 className="font-display text-lg font-bold text-white">
-              Contact Channels
+        <div className="lg:col-span-5">
+          <div className="surface-card h-full rounded-3xl p-6 sm:p-8">
+            <h3 className="font-display text-xl font-bold text-white">
+              Reach Me Directly
             </h3>
-            <p className="mt-1.5 text-sm leading-relaxed text-slate-400">
-              Open to fresher Software Developer / Python Developer placement
-              opportunities and academic collaborations.
+            <p className="mt-2 text-base leading-relaxed text-slate-300">
+              Open to fresher Software Developer and Python Developer
+              opportunities.
             </p>
 
             <div className="mt-6 space-y-3.5">
-              {/* Email */}
-              <SmartLink
-                link={PORTFOLIO_DATA.socials.email}
-                onPlaceholderClick={onPlaceholderClick}
-                className="flex min-h-[56px] w-full items-center gap-3.5 rounded-2xl border border-slate-800/90 bg-slate-950/65 p-4 text-left transition hover:border-cyan-400/45 hover:bg-slate-900/75"
-              >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyan-400/25 bg-cyan-500/10 text-cyan-300">
-                  <Mail className="h-5 w-5" />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <p className="text-xs font-medium text-slate-400">Email</p>
-                  <p className="truncate font-mono text-xs text-slate-200 sm:text-sm">
-                    {PORTFOLIO_DATA.socials.email.placeholderDisplay}
-                  </p>
-                </div>
-              </SmartLink>
+              {/* Email + Quick Copy */}
+              <div className="flex items-stretch gap-2">
+                <SmartLink
+                  link={PORTFOLIO_DATA.socials.email}
+                  onPlaceholderClick={onPlaceholderClick}
+                  className="flex min-h-[56px] min-w-0 flex-1 items-center gap-3.5 rounded-2xl border border-[#232836] bg-[#0a0c10] p-4 text-left transition hover:border-emerald-400/60"
+                >
+                  <Mail
+                    className="h-5 w-5 shrink-0 text-emerald-400"
+                    aria-hidden="true"
+                  />
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xs font-medium text-slate-400">Email</p>
+                    <p className="wrap-anywhere text-sm font-medium text-slate-100">
+                      {PORTFOLIO_DATA.socials.email.placeholderDisplay}
+                    </p>
+                  </div>
+                </SmartLink>
+
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  aria-label="Copy email address"
+                  title="Copy email address"
+                  className="flex min-w-[48px] shrink-0 items-center justify-center rounded-2xl border border-[#232836] bg-[#0a0c10] px-3 text-slate-300 transition hover:border-emerald-400/60 hover:text-emerald-300"
+                >
+                  {copiedEmail ? (
+                    <Check
+                      className="h-4 w-4 text-emerald-400"
+                      aria-hidden="true"
+                    />
+                  ) : (
+                    <Copy className="h-4 w-4" aria-hidden="true" />
+                  )}
+                </button>
+              </div>
 
               {/* LinkedIn */}
               <SmartLink
                 link={PORTFOLIO_DATA.socials.linkedin}
                 onPlaceholderClick={onPlaceholderClick}
-                className="flex min-h-[56px] w-full items-center gap-3.5 rounded-2xl border border-slate-800/90 bg-slate-950/65 p-4 text-left transition hover:border-blue-400/45 hover:bg-slate-900/75"
+                className="flex min-h-[56px] w-full items-center gap-3.5 rounded-2xl border border-[#232836] bg-[#0a0c10] p-4 text-left transition hover:border-sky-400/60"
               >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-blue-400/25 bg-blue-500/10 text-blue-300">
-                  <LinkedInIcon className="h-5 w-5" />
-                </div>
+                <LinkedInIcon className="h-5 w-5 shrink-0 text-sky-400" />
                 <div className="min-w-0 flex-1">
                   <p className="text-xs font-medium text-slate-400">LinkedIn</p>
-                  <p className="truncate font-mono text-xs text-slate-200 sm:text-sm">
+                  <p className="wrap-anywhere text-sm font-medium text-slate-100">
                     {PORTFOLIO_DATA.socials.linkedin.placeholderDisplay}
                   </p>
                 </div>
@@ -236,36 +266,34 @@ export function Contact({ onPlaceholderClick }: ContactProps) {
               <SmartLink
                 link={PORTFOLIO_DATA.socials.github}
                 onPlaceholderClick={onPlaceholderClick}
-                className="flex min-h-[56px] w-full items-center gap-3.5 rounded-2xl border border-slate-800/90 bg-slate-950/65 p-4 text-left transition hover:border-violet-400/45 hover:bg-slate-900/75"
+                className="flex min-h-[56px] w-full items-center gap-3.5 rounded-2xl border border-[#232836] bg-[#0a0c10] p-4 text-left transition hover:border-emerald-400/60"
               >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-violet-400/25 bg-violet-500/10 text-violet-300">
-                  <GitHubIcon className="h-5 w-5" />
-                </div>
+                <GitHubIcon className="h-5 w-5 shrink-0 text-slate-200" />
                 <div className="min-w-0 flex-1">
                   <p className="text-xs font-medium text-slate-400">GitHub</p>
-                  <p className="truncate font-mono text-xs text-violet-200 sm:text-sm">
-                    {PORTFOLIO_DATA.socials.github.url}
+                  <p className="wrap-anywhere text-sm font-medium text-slate-100">
+                    {PORTFOLIO_DATA.socials.github.placeholderDisplay}
                   </p>
                 </div>
               </SmartLink>
             </div>
           </div>
-        </Reveal>
+        </div>
 
         {/* Contact Form */}
-        <Reveal delay={0.08} className="lg:col-span-7">
+        <div className="lg:col-span-7">
           <form
             noValidate
             onSubmit={handleSubmit}
-            className="glass-card rounded-3xl p-6 sm:p-8"
+            className="surface-card rounded-3xl p-6 sm:p-8"
           >
             <div className="grid gap-5 sm:grid-cols-2">
               <div>
                 <label
                   htmlFor="contact-name"
-                  className="mb-1.5 block text-xs font-medium text-slate-300"
+                  className="mb-1.5 block text-sm font-medium text-slate-200"
                 >
-                  Name <span className="text-violet-400">*</span>
+                  Name <span className="text-emerald-400">*</span>
                 </label>
                 <input
                   id="contact-name"
@@ -278,10 +306,10 @@ export function Contact({ onPlaceholderClick }: ContactProps) {
                   placeholder="Your full name"
                   aria-invalid={Boolean(errors.name)}
                   aria-describedby={errors.name ? 'contact-name-error' : undefined}
-                  className={`min-h-[44px] w-full rounded-xl border bg-slate-950/75 px-4 py-2.5 text-base text-white placeholder-slate-500 transition focus:outline-none focus:ring-2 sm:text-sm ${
+                  className={`min-h-[48px] w-full rounded-xl border bg-[#0a0c10] px-4 py-2.5 text-base text-white placeholder-slate-500 transition focus:outline-none focus:ring-2 ${
                     errors.name
                       ? 'border-rose-500/70 focus:ring-rose-500/40'
-                      : 'border-slate-800 focus:border-violet-500/60 focus:ring-violet-500/25'
+                      : 'border-[#232836] focus:border-emerald-500 focus:ring-emerald-500/25'
                   }`}
                 />
                 {errors.name ? (
@@ -299,9 +327,9 @@ export function Contact({ onPlaceholderClick }: ContactProps) {
               <div>
                 <label
                   htmlFor="contact-email"
-                  className="mb-1.5 block text-xs font-medium text-slate-300"
+                  className="mb-1.5 block text-sm font-medium text-slate-200"
                 >
-                  Email <span className="text-violet-400">*</span>
+                  Email <span className="text-emerald-400">*</span>
                 </label>
                 <input
                   id="contact-email"
@@ -316,10 +344,10 @@ export function Contact({ onPlaceholderClick }: ContactProps) {
                   aria-describedby={
                     errors.email ? 'contact-email-error' : undefined
                   }
-                  className={`min-h-[44px] w-full rounded-xl border bg-slate-950/75 px-4 py-2.5 text-base text-white placeholder-slate-500 transition focus:outline-none focus:ring-2 sm:text-sm ${
+                  className={`min-h-[48px] w-full rounded-xl border bg-[#0a0c10] px-4 py-2.5 text-base text-white placeholder-slate-500 transition focus:outline-none focus:ring-2 ${
                     errors.email
                       ? 'border-rose-500/70 focus:ring-rose-500/40'
-                      : 'border-slate-800 focus:border-violet-500/60 focus:ring-violet-500/25'
+                      : 'border-[#232836] focus:border-emerald-500 focus:ring-emerald-500/25'
                   }`}
                 />
                 {errors.email ? (
@@ -338,9 +366,9 @@ export function Contact({ onPlaceholderClick }: ContactProps) {
             <div className="mt-5">
               <label
                 htmlFor="contact-subject"
-                className="mb-1.5 block text-xs font-medium text-slate-300"
+                className="mb-1.5 block text-sm font-medium text-slate-200"
               >
-                Subject <span className="text-violet-400">*</span>
+                Subject <span className="text-emerald-400">*</span>
               </label>
               <input
                 id="contact-subject"
@@ -354,10 +382,10 @@ export function Contact({ onPlaceholderClick }: ContactProps) {
                 aria-describedby={
                   errors.subject ? 'contact-subject-error' : undefined
                 }
-                className={`min-h-[44px] w-full rounded-xl border bg-slate-950/75 px-4 py-2.5 text-base text-white placeholder-slate-500 transition focus:outline-none focus:ring-2 sm:text-sm ${
+                className={`min-h-[48px] w-full rounded-xl border bg-[#0a0c10] px-4 py-2.5 text-base text-white placeholder-slate-500 transition focus:outline-none focus:ring-2 ${
                   errors.subject
                     ? 'border-rose-500/70 focus:ring-rose-500/40'
-                    : 'border-slate-800 focus:border-violet-500/60 focus:ring-violet-500/25'
+                    : 'border-[#232836] focus:border-emerald-500 focus:ring-emerald-500/25'
                 }`}
               />
               {errors.subject ? (
@@ -375,9 +403,9 @@ export function Contact({ onPlaceholderClick }: ContactProps) {
             <div className="mt-5">
               <label
                 htmlFor="contact-message"
-                className="mb-1.5 block text-xs font-medium text-slate-300"
+                className="mb-1.5 block text-sm font-medium text-slate-200"
               >
-                Message <span className="text-violet-400">*</span>
+                Message <span className="text-emerald-400">*</span>
               </label>
               <textarea
                 id="contact-message"
@@ -391,10 +419,10 @@ export function Contact({ onPlaceholderClick }: ContactProps) {
                 aria-describedby={
                   errors.message ? 'contact-message-error' : undefined
                 }
-                className={`w-full resize-y rounded-xl border bg-slate-950/75 px-4 py-3 text-base text-white placeholder-slate-500 transition focus:outline-none focus:ring-2 sm:text-sm ${
+                className={`w-full resize-y rounded-xl border bg-[#0a0c10] px-4 py-3 text-base text-white placeholder-slate-500 transition focus:outline-none focus:ring-2 ${
                   errors.message
                     ? 'border-rose-500/70 focus:ring-rose-500/40'
-                    : 'border-slate-800 focus:border-violet-500/60 focus:ring-violet-500/25'
+                    : 'border-[#232836] focus:border-emerald-500 focus:ring-emerald-500/25'
                 }`}
               />
               {errors.message ? (
@@ -409,12 +437,11 @@ export function Contact({ onPlaceholderClick }: ContactProps) {
               ) : null}
             </div>
 
-            {/* Honest status banner */}
             {submitState.status === 'not_configured' ? (
               <div
                 role="status"
                 aria-live="polite"
-                className="mt-5 rounded-2xl border border-amber-400/35 bg-amber-500/10 p-4 text-xs leading-relaxed text-amber-100"
+                className="mt-5 rounded-xl border border-amber-400/35 bg-[#20190c] p-4 text-xs leading-relaxed text-amber-100"
               >
                 <div className="flex items-start gap-2.5">
                   <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
@@ -432,9 +459,9 @@ export function Contact({ onPlaceholderClick }: ContactProps) {
                           )}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-gradient-to-r from-violet-600 to-blue-600 px-3.5 py-2 font-mono text-[11px] font-semibold text-white transition hover:brightness-110"
+                          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-emerald-500 px-3.5 py-2 text-xs font-semibold text-slate-950 transition hover:bg-emerald-400"
                         >
-                          <Send className="h-3.5 w-3.5" />
+                          <Send className="h-3.5 w-3.5" aria-hidden="true" />
                           <span>Send via Gmail</span>
                         </a>
                       ) : null}
@@ -442,17 +469,17 @@ export function Contact({ onPlaceholderClick }: ContactProps) {
                       <button
                         type="button"
                         onClick={handleCopyMessage}
-                        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-amber-300/30 bg-amber-400/15 px-3.5 py-2 font-mono text-[11px] font-medium text-amber-100 transition hover:bg-amber-400/25"
+                        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-amber-300/30 bg-[#2d2310] px-3.5 py-2 text-xs font-medium text-amber-100 transition hover:bg-[#382b13]"
                       >
                         {copiedMessage ? (
                           <>
-                            <Check className="h-3.5 w-3.5" />
-                            <span>Copied to clipboard</span>
+                            <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                            <span>Copied</span>
                           </>
                         ) : (
                           <>
-                            <Copy className="h-3.5 w-3.5" />
-                            <span>Copy formatted message</span>
+                            <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                            <span>Copy message</span>
                           </>
                         )}
                       </button>
@@ -466,7 +493,7 @@ export function Contact({ onPlaceholderClick }: ContactProps) {
               <div
                 role="status"
                 aria-live="polite"
-                className="mt-5 flex items-center gap-2.5 rounded-2xl border border-emerald-400/35 bg-emerald-500/10 p-4 text-xs text-emerald-200"
+                className="mt-5 flex items-center gap-2.5 rounded-xl border border-emerald-400/35 bg-[#12261c] p-4 text-sm text-emerald-200"
               >
                 <Check className="h-4 w-4 shrink-0 text-emerald-300" />
                 <span>{submitState.message}</span>
@@ -476,7 +503,7 @@ export function Contact({ onPlaceholderClick }: ContactProps) {
             {submitState.status === 'error' ? (
               <div
                 role="alert"
-                className="mt-5 flex items-center gap-2.5 rounded-2xl border border-rose-400/35 bg-rose-500/10 p-4 text-xs text-rose-200"
+                className="mt-5 flex items-center gap-2.5 rounded-xl border border-rose-400/35 bg-[#261217] p-4 text-sm text-rose-200"
               >
                 <AlertCircle className="h-4 w-4 shrink-0 text-rose-300" />
                 <span>{submitState.message}</span>
@@ -484,15 +511,16 @@ export function Contact({ onPlaceholderClick }: ContactProps) {
             ) : null}
 
             <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-              <p className="font-mono text-[11px] text-slate-400">
-                Required fields marked with <span className="text-violet-400">*</span>
+              <p className="text-xs text-slate-400">
+                Required fields marked with{' '}
+                <span className="text-emerald-400">*</span>
               </p>
               <button
                 type="submit"
                 disabled={submitState.status === 'submitting'}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-violet-600/20 transition hover:-translate-y-0.5 hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-emerald-500 px-6 py-3 text-base font-semibold text-slate-950 transition hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-60"
               >
-                <Send className="h-4 w-4" />
+                <Send className="h-4 w-4" aria-hidden="true" />
                 <span>
                   {submitState.status === 'submitting'
                     ? 'Sending...'
@@ -501,7 +529,7 @@ export function Contact({ onPlaceholderClick }: ContactProps) {
               </button>
             </div>
           </form>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

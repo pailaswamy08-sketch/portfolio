@@ -1,71 +1,102 @@
 %PDF-1.4
+%“Œ‹ž ReportLab Generated PDF document (opensource)
 1 0 obj
-<< /Type /Catalog /Pages 2 0 R >>
+<<
+/F1 2 0 R /F2 3 0 R /F3 4 0 R /F4 7 0 R
+>>
 endobj
 2 0 obj
-<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
 endobj
 3 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+<<
+/BaseFont /Times-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+>>
 endobj
 4 0 obj
-<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+<<
+/BaseFont /Times-Roman /Encoding /WinAnsiEncoding /Name /F3 /Subtype /Type1 /Type /Font
+>>
 endobj
 5 0 obj
-<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+<<
+/A <<
+/S /URI /Type /Action /URI (https://www.linkedin.com/in/swamy-paila-38191a36a/)
+>> /Border [ 0 0 0 ] /Rect [ 138.2078 757.424 302.3578 769.624 ] /Subtype /Link /Type /Annot
+>>
 endobj
 6 0 obj
-<< /Length 3795 >>
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/pailaswamy08-sketch)
+>> /Border [ 0 0 0 ] /Rect [ 336.3578 757.424 471.0678 769.624 ] /Subtype /Link /Type /Annot
+>>
+endobj
+7 0 obj
+<<
+/BaseFont /Times-Italic /Encoding /WinAnsiEncoding /Name /F4 /Subtype /Type1 /Type /Font
+>>
+endobj
+8 0 obj
+<<
+/Annots [ 5 0 R 6 0 R ] /Contents 12 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 11 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+9 0 obj
+<<
+/PageMode /UseNone /Pages 11 0 R /Type /Catalog
+>>
+endobj
+10 0 obj
+<<
+/Author (Swamy Pyla) /CreationDate (D:20261216161418+00'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261216161418+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (\(unspecified\)) /Title (Swamy Pyla - Resume) /Trapped /False
+>>
+endobj
+11 0 obj
+<<
+/Count 1 /Kids [ 8 0 R ] /Type /Pages
+>>
+endobj
+12 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 3237
+>>
 stream
-BT /F2 20 Tf 0.07 0.09 0.15 rg 1 0 0 1 48 752 Tm (SWAMY PYLA) Tj ET
-BT /F2 10.5 Tf 0.28 0.22 0.62 rg 1 0 0 1 48 736 Tm (Aspiring Software Developer / Python Developer \(Fresher\)) Tj ET
-BT /F1 9 Tf 0.30 0.35 0.42 rg 1 0 0 1 48 722 Tm (KL University, Andhra Pradesh, India  |  GitHub: https://github.com/pailaswamy08-sketch) Tj ET
-BT /F1 9 Tf 0.30 0.35 0.42 rg 1 0 0 1 48 710 Tm (Email: pailaswamy08@gmail.com  |  LinkedIn: linkedin.com/in/swamy-paila-38191a36a) Tj ET
-0.15 0.18 0.25 RG 1.3 w 48 702 m 564 702 l S
-BT /F2 11 Tf 0.28 0.22 0.62 rg 1 0 0 1 48 686 Tm (CAREER OBJECTIVE) Tj ET
-0.45 0.38 0.82 RG 0.9 w 48 681 m 564 681 l S
-BT /F1 9.5 Tf 0.20 0.24 0.30 rg 1 0 0 1 48 668 Tm (Third-year B.Tech Computer Science and Engineering student at KL University seeking an) Tj ET
-BT /F1 9.5 Tf 0.20 0.24 0.30 rg 1 0 0 1 48 655 Tm (entry-level Software Developer or Python Developer role. Passionate about Python) Tj ET
-BT /F1 9.5 Tf 0.20 0.24 0.30 rg 1 0 0 1 48 642 Tm (programming, backend development, Artificial Intelligence, Machine Learning, and Generative) Tj ET
-BT /F1 9.5 Tf 0.20 0.24 0.30 rg 1 0 0 1 48 629 Tm (AI, with hands-on academic project experience.) Tj ET
-BT /F2 11 Tf 0.28 0.22 0.62 rg 1 0 0 1 48 600 Tm (EDUCATION) Tj ET
-0.45 0.38 0.82 RG 0.9 w 48 595 m 564 595 l S
-BT /F2 10 Tf 0.08 0.10 0.16 rg 1 0 0 1 48 582 Tm (B.Tech - Computer Science and Engineering) Tj ET
-BT /F2 9.5 Tf 0.28 0.22 0.62 rg 1 0 0 1 425 582 Tm (Currently Pursuing - 3rd Year) Tj ET
-BT /F1 9.5 Tf 0.25 0.29 0.36 rg 1 0 0 1 48 569 Tm (KL University, Andhra Pradesh, India) Tj ET
-BT /F2 11 Tf 0.28 0.22 0.62 rg 1 0 0 1 48 547 Tm (TECHNICAL SKILLS) Tj ET
-0.45 0.38 0.82 RG 0.9 w 48 542 m 564 542 l S
-BT /F1 9.3 Tf 0.20 0.24 0.30 rg 1 0 0 1 56 529 Tm (- Programming Language: Python) Tj ET
-BT /F1 9.3 Tf 0.20 0.24 0.30 rg 1 0 0 1 56 516.5 Tm (- Python Web & Backend: FastAPI, Flask, Django \(Learning\), REST APIs, Microservices) Tj ET
-BT /F1 9.3 Tf 0.20 0.24 0.30 rg 1 0 0 1 56 504 Tm (  Architecture) Tj ET
-BT /F1 9.3 Tf 0.20 0.24 0.30 rg 1 0 0 1 56 491.5 Tm (- Python AI & Data Libraries: NumPy, Pandas, Scikit-learn, Jupyter Notebook) Tj ET
-BT /F1 9.3 Tf 0.20 0.24 0.30 rg 1 0 0 1 56 479 Tm (- Computer Science Fundamentals: Data Structures and Algorithms, Object-Oriented) Tj ET
-BT /F1 9.3 Tf 0.20 0.24 0.30 rg 1 0 0 1 56 466.5 Tm (  Programming) Tj ET
-BT /F1 9.3 Tf 0.20 0.24 0.30 rg 1 0 0 1 56 454 Tm (- Database: SQL, DBMS) Tj ET
-BT /F1 9.3 Tf 0.20 0.24 0.30 rg 1 0 0 1 56 441.5 Tm (- Development Tools: Git, GitHub, Jupyter Notebook, Swagger, Overleaf) Tj ET
-BT /F1 9.3 Tf 0.20 0.24 0.30 rg 1 0 0 1 56 429 Tm (- Areas of Interest: Artificial Intelligence, Machine Learning, Generative AI) Tj ET
-BT /F2 11 Tf 0.28 0.22 0.62 rg 1 0 0 1 48 400.5 Tm (ACADEMIC PROJECT) Tj ET
-0.45 0.38 0.82 RG 0.9 w 48 395.5 m 564 395.5 l S
-BT /F2 10 Tf 0.08 0.10 0.16 rg 1 0 0 1 48 382.5 Tm (PrecisionAuto Care - Vehicle Service and Garage Management System) Tj ET
-BT /F2 9 Tf 0.22 0.36 0.72 rg 1 0 0 1 56 369.5 Tm (Role: Admin Portal Development  |  Live: https://precisionauto-care.vercel.app/) Tj ET
-BT /F1 9.3 Tf 0.20 0.24 0.30 rg 1 0 0 1 56 356.5 Tm (- Microservices-based platform to manage vehicle service bookings, maintenance history,) Tj ET
-BT /F1 9.3 Tf 0.20 0.24 0.30 rg 1 0 0 1 56 344 Tm (  and dynamic invoices with collision-free bay allocation and real-time service tracking.) Tj ET
-BT /F1 9.3 Tf 0.20 0.24 0.30 rg 1 0 0 1 56 331.5 Tm (- Key Features: Service Bookings, Maintenance History, Dynamic Invoices, Bay Allocation,) Tj ET
-BT /F1 9.3 Tf 0.20 0.24 0.30 rg 1 0 0 1 56 319 Tm (  Role-Based Access, Admin Dashboard, Technician Workbench, JWT Authentication.) Tj ET
-BT /F1 9.3 Tf 0.20 0.24 0.30 rg 1 0 0 1 56 306.5 Tm (- Technologies: Java, Spring Boot, MySQL, React, Eureka, Docker, PostgreSQL.) Tj ET
-endstream
+Gau`U=``=W&q8H9ka/DLVIZ+qml[_R3*Bn\M%XR_RTf.^9L0;$*XWFi1c7LH]>6kDc.G&!AJ$3'7c4!Pa[!m2VLF.7i+rImD](5=P8Q&Q1LY;1kEFcS*iiA2Y%BE7p:t[9juOj'L9nI[c/q/7^fm029Oag<JN6,ZlU6_X\n2eLjsO*kqq&`d^L6ukjmX!Y^;/eg38%Vh]77c66QFaMAiC]GD9Ok4>;P*_/FM)BR!O(8$lM#l$oM9Wh_Ru=R3'fpJE!@(:NZ]rVQT6>DAYj)9E+C*/AapcdWf]h0UXOK!TQjIA\K"s75>=k>,X#Zp4Qlp\^MQ8*6ZpW6Y]VE;/A&&B,)FD]6]0J=gY'qkoDs;^mk)ns/#JIs5C<K%Wu9JqVe?!4+-F0]&@X@"+#mffI2DE6k=+$oJg1;Sqk'XO6IS3/XpE.cs/C.%6+JR]Qgf6"Kp=_=.6st!%HkQlF$*FYbpUB4?<L<lS[YdQ_#AH]gZl5>HN>M43"@q\JD^=1iY<n\7n#5%*bjXT#N='2Qn#A;juZI#-[K`k&%b1h^SA7kb.CE[I$VI`[be=&G4[ne@f=bIAu<[kTgNC:>V$D$P_*YKMHHRRTI8eI*6k"$eJU]2Ib$"1UrljEc0mh"%tF$a0F197J>t<f(Qo1%(3*<D'Kdi5hA9KUeudiXshq[X7^fr-<`^=)S*Ad)HAjWmo`KWf@:I0lUIoZ!s>Z&_oLRU2OfdfS.FqmZl)kD9&atKN5FXN:;_bUbA!?6jprYBSLcMUL_I[;*YX:A:+:Q@QYc$,>[BE;U[;a^<o>aZV<M?S0j6UC]a(=cd`?iUJ@Q_r_m\0LHF?EIRV?ilW"VG.6rtm<%VQWbK5-FP^rCE;3uauq[l\lHMdBG0\r2%$Ec.<+0'__rgCPgF;Dd-gA(p4./$H*VEtooF$V0AhC/)%#*)6g@,+tXQ<*Zs#lACA"M*RiO_43t-;jt\0_,H,@"ZhBjX-kgON)W5tm_4O28OCs!ku]c^VS)\8&N()W7<trn8VN:a.,@&.mpm"]NeGj44^Q^,_lsUmc^R%"/ad%(-6u#Bp&-Y+7CHrSI0A4?L?:>)TX>k\anp3k->F*EM1Nk[S!]8P5=WjdT]SB<eB!=Rl4Hf#gX?bC9HKik=bPK#A0jYKBA,`X$Q,`1Z7KMjILsXIOH::?<$hd)!e.n;5EkSCApIL[i2/_b2]e.&fV_EXGm1aCG@<63!Id'[*X''j)gO*3FG]'R_1-O_kXh\s&S)GB;ga6)DOKRDE2gZV)+M+V'N2js[j%/;\<i+-Ll`F@h1s'M/.s\(0sS-F6nq?@(s8BBIP:-.!;pCt2eQi.5TBu2>/-F8i7#5$J`6AJ#E_](pgL%0.!FHS:I(/`!]LAe;1rYXJR;q:d[[.F10'AX9]1mY"O3/s;.`_RKOH]51N_&)7hp$]J7Y&'7M9Y21qK%&Rod\ha32r4(&e\N]IF[fCmUW?&>eJ&B!`K`.O&F&!Qi4Jg4tfZ6spoI+n:-kVQKeR.d8jH@2:E263[T%o/mIK;+Lt'<eRe_TNlitBl.((b0Q*'`qd!CG3Z;mj_=Xh_8.("VQ&h+JD8nc'&SPCrpQZ\&h_./^;*'%/@IoV.qEO(*S#l&3L]-"`\WgRNE6hOWH0?:&NnlgDI\C?h)6WuYBi5eg;]<[iDGX3B-LGclt;F*J20c\7d5:h6*lneaE>gmH'h.%iYFOuJ<J)kQ!H(f?mVHfpS6=3CnlCUnYZ=RA7C7\#i:n>Lk:Z8.$AX3JBp!.6uj+'.*TZd67bQfM"p-NT=;g!T5T*.DkB-.Nu@tLnp-20Qh&Ers(X[5o0Jde/@0lTfj(7kD2nM[BsV!7[8%5sdB%f$8CM5Pp`L)s[L$)P6N1d7>-;j)'m;=*07stbSnqEm!ClJH5pl:'K-k^lKWpNiZt0\XH'5RF7uKtea9\@=G@;3I?+/4e-N?j1b;)Z1a1>5e?]+=FV8cY!cU8aOT">]Y]L90hYE]6+,P5Eo!!@oi3XBEgohk[i4:RY#W.kJ+AhOb0XS,fnE'<j60M.W+A3^^+>mk9h%tcKHi;+>qIk-k1T\N+$.;DOJTP0t>[j!Je[/mr9K$$ebHOjRLQWXRMF<!H1\$q/&M^OqicfFB>)SjGgNIaErIZT9,!^WeR+K'YPTL%&5f8fd2>S:3d5^gH*'H$5A]k]ghodeB]L]'XsbKs'CCu4?0+E$:>BZLn4T!c&&Mpp&mGe4!74)jSkk6K$U`B%TIZL"pqGU5%o%j/e:bh88B@k<Eig+WX(X1XNNh/;_;/0<7+Y)?88R\(To<t^_?PTX+Ra;p$,0L?n7r`L:,o@BF>[HTe4R:AS]Jos[%JIQ7?B"TsWS,0Bc%Fmt3(etW`l8H+2Q",lQF;]`l-I6+'UbJOS=.S0>l`/L=X&a7tG6fh`'!BdhCuk_F(AMOWPT@QiO]lq4>rlHj3e29n_`L^Al?@Jb5DTed$A(!<6(b]G(a`@h6Z#TZs&0gZ+;dlDW.T)Y@Ap?`!?F.>2aH7)"6Q&'D=G$C`sm)0[/j/i,QfhEJNY5OjB6_cYrDooVV(2tZjd9<W>Z@ZT4[dT9rSAL`kc,GNW_WO%Q[.L9rk'$-MJsWY=&8*+DPm,lCd[p(F`ceA5<TbR"A-8e<`/O9EENt):6nV8FNVED+>=np-Gg7!Sel4;iRMoc_J82DLjd<Q;KReiTO)\s(FpuP8[@=_$*tF(/!F5nli;r@BO^Y;Wc$PXIEBT&e!-(hRqB1Eb".Ii_PfOM;mcCE7;'LMp_ipTj05?fqpR$eWEA(.FQ'rk"G=J_N)%ZW/Gh='[C6n_P$4h"SRH@m:`OFen)2VfYut/@DM]6c):DnQ/H>m"._i&GR\0Q2gXSn]PYqIC1e%"3L-E6,FtpDI-tFAqK(a[e.SkdD#9sIjR"(aI2H)cp]Om=c+8CJKif8\p,U?S&d.ZuD5LC/q&po@r1jfq<6DKr6=2[rkN09'*Pdn1j1,r-o!"!PHI=-T$ql`@_@G9S?dLtXU9QDu&4Gem#ie!gOBZ1QrM!fR=!%]u4rQQRAYK(":oDV^SPm%9^^2'f=C0*[:.J!#e=o)6eMGl@F_``[oOU@cCXl5FOER%9(d@u`i#W77m!uZeP+Yc!G<k86?D,q>gDa%%e081!\dQq7'"9;16MCc)"#6&HAk7u_qWK-/lhlq+p**g4.Lo;7S2r9C(HTd9W19[_#"Dt':ui#cG_7jTb\+Ia'0aB'ron5Y\p:\62>$kYP,pol~>endstream
 endobj
 xref
-0 7
+0 13
 0000000000 65535 f 
-0000000009 00000 n 
-0000000058 00000 n 
-0000000115 00000 n 
-0000000251 00000 n 
-0000000321 00000 n 
-0000000396 00000 n 
+0000000061 00000 n 
+0000000122 00000 n 
+0000000229 00000 n 
+0000000337 00000 n 
+0000000446 00000 n 
+0000000646 00000 n 
+0000000834 00000 n 
+0000000944 00000 n 
+0000001173 00000 n 
+0000001242 00000 n 
+0000001526 00000 n 
+0000001586 00000 n 
 trailer
-<< /Size 7 /Root 1 0 R >>
+<<
+/ID 
+[<9756766798d697c30a857d47424aa58a><9756766798d697c30a857d47424aa58a>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 10 0 R
+/Root 9 0 R
+/Size 13
+>>
 startxref
-4243
+4915
 %%EOF
